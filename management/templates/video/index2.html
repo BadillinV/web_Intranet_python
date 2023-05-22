@@ -1,0 +1,36 @@
+{% extends 'master.html' %}
+
+{% block title %}Videos{% endblock %}
+
+{% block main %}
+    <div class="container bg-media bg-cover bg-center min-h-full">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Videos</h3>
+        {% if user.is_superuser %}
+            {% for area in areas|dictsort:'name' %}
+            {% if area.videos.all %}
+                <div class="p-3 mb-2 content-blur-no-full even:bg-blue-900/20">
+                    <h5 class="text-lime-500 my-2">{{ area.name }}</h5>
+                    <div class="grid grid-cols-3 gap-3">
+                        {% for video in area.videos.all %}
+                            <video src="{{ video.uri_video.url }}" controls></video>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+        {% else %}
+            {% for area in user.company.areas.all|dictsort:'name' %}
+            {% if area.videos.all %}
+                <div class="p-3 mb-2 content-blur-no-full even:bg-blue-900/20">
+                    <h5 class="text-lime-500 my-2">{{ area.name }}</h5>
+                    <div class="grid grid-cols-3 gap-3">
+                        {% for video in area.videos.all %}
+                            <video src="{{ video.uri_video.url }}" controls></video>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+        {% endif %}
+    </div>
+{% endblock %}

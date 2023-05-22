@@ -1,0 +1,18 @@
+{% extends 'master.html' %}
+
+{% block title %}Eliminar::{{ room.name }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-delete bg-cover bg-no-repeat min-h-full">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Confirmación de Eliminación</h3>
+        <form method="post" class="del">
+            {% csrf_token %}
+            <legend>Seguro que desea eliminar la sala <strong style="color: {{ room.color }}">{{ room.name }}</strong>
+            </legend>
+            <button class="danger mt-2">
+                {% include 'layouts/icon.html' with name='delete' %}
+                Confirmar
+            </button>
+        </form>
+    </div>
+{% endblock %}

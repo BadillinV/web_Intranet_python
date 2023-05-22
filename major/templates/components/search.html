@@ -1,0 +1,14 @@
+<div class="container bg-filter bg-cover bg-center bg-no-repeat min-h-full overflow-y-auto">
+    <h3 class="main-title text-right tracking-in-contract-bck-bottom">Buscar</h3>
+    <form method="get" class="grid grid-cols-2 gap-1">
+        {{ filter.form.as_div }}
+        <button type="submit" class="col-span-full danger">
+            {% include 'layouts/icon.html' with name='search' %}
+            Filtrar
+        </button>
+    </form>
+
+    <div class="{{ distribution }} gap-1 justify-items-center items-center my-2 backdrop-blur rounded-2xl bg-gray-300/30 text-yellow-200">
+        {{ children }}
+    </div>
+</div>

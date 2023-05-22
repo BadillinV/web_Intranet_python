@@ -1,0 +1,26 @@
+{% extends 'master.html' %}
+
+{% block title %}Carga Masiva{% endblock %}
+
+{% block main %}
+    <div class="container bg-formulario bg-cover bg-center min-h-full">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Cargar Registros</h3>
+        <form method="post" enctype="multipart/form-data" class="col-2">
+            {% csrf_token %}
+            <div>
+                <label for="file">Cargar archivo</label>
+                <input type='file' name="file" id="file">
+            </div>
+            <div>
+                <label for="clear">Borrar todo el directorio antes de cargar</label>
+                <input type="checkbox" value="True" name="clear" id="clear">
+            </div>
+            <div class="flex justify-center mt-2 col-span-full">
+                <button class="warning">
+                    {% include 'layouts/icon.html' with name='save' %}
+                    Cargar
+                </button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

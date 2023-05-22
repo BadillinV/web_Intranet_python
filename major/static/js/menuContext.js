@@ -1,0 +1,1 @@
+(()=>{document.addEventListener("alpine:init",()=>{Alpine.data("context_menu",()=>({visible:!1,display(t=!1){this.visible=!0;let e=this.$el.parentElement.getBoundingClientRect();t||(this.$refs.ctx.style.top=`${this.$event.clientY-e.top+50}px`,this.$refs.ctx.style.left=`${this.$event.clientX-e.left+20}px`)},reset(){this.visible=!1}}))});})();

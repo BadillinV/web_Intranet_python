@@ -1,0 +1,30 @@
+{% extends 'master.html' %}
+{% load column %}
+
+{% block title %}Detalles::Área::{{ area.name }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-detail bg-cover bg-no-repeat h-full">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Detalles</h3>
+        <aside class="content-blur-no-full">
+            {% label area 'name' %}
+            {% label area 'bg' %}
+            <div class="detail">
+                <label>Vista Previa:</label>
+                <img src="{{ area.bg.url }}" alt="Imagen de fondo para el área" width="200">
+            </div>
+            {% label area 'icon' %}
+            {% label area 'company' %}
+            <div class="flex justify-around  mt-2">
+                <a href="{% url 'management:area-update' area.slug %}" class="link">
+                    {% include 'layouts/icon.html' with name='update' %}
+                    Actualizar
+                </a>
+                <a href="{% url 'management:area-delete' area.slug %}" class="link">
+                    {% include 'layouts/icon.html' with name='delete' %}
+                    Eliminar
+                </a>
+            </div>
+        </aside>
+    </div>
+{% endblock %}

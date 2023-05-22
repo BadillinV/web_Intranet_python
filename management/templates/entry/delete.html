@@ -1,0 +1,18 @@
+{% extends 'master.html' %}
+
+{% block title %}Confirmación de Eliminación::{{ entry.name }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-delete bg-cover bg-no-repeat h-full">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Confirmación de Eliminación</h3>
+        <form method="post" class="del">
+            {% csrf_token %}
+            <legend>Por favor confirme la eliminación de el grupo <strong>`{{ entry.name }}`</strong>, de la sección
+                <strong>`{{ entry.section }}`</strong></legend>
+            <button class="mt-2 danger">
+                {% include 'layouts/icon.html' with name='delete' %}
+                Confirmar Eliminación
+            </button>
+        </form>
+    </div>
+{% endblock %}

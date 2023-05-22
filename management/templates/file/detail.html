@@ -1,0 +1,38 @@
+{% extends 'master.html' %}
+{% load static %}
+{% load column %}
+
+{% block title %}Detalles::{{ file.name }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-formulario bg-cover bg-no-repeat p-2">
+        <h3 class="main-title tracking-in-contract">Detalles</h3>
+        <div class="content-blur">
+            {% label file 'name' %}
+            {% label file 'uri_file' %}
+            <div class="detail">
+                <label>Visualización:</label>
+                <div id="viewer" x-data="documents"
+                     x-init="init_view('{{ file.uri_file.url }}', '{{ file.protected }}')"
+                     class="h-[37.5rem]">
+                </div>
+            </div>
+            {% label file 'description' %}
+            {% label file 'protected' %}
+            <div class="flex justify-around mt-2">
+                <a href="{% url 'management:file-update' file.slug %}" class="link">
+                    {% include 'layouts/icon.html' with name='update' %}
+                    Actualizar
+                </a>
+                <a href="{% url 'management:file-delete' file.slug %}" class="link">
+                    {% include 'layouts/icon.html' with name='delete' %}
+                    Eliminar
+                </a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block sc %}
+    <script src="{% static 'js/viewer.js' %}"></script>
+{% endblock %}

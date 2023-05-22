@@ -1,0 +1,61 @@
+{% extends 'layouts/table.html' %}
+{% load static %}
+
+{% block title %}Directorio::Contactos{% endblock %}
+
+{% block before %}
+    <h3 class="main-title text-right tracking-in-contract-bck-bottom">Listado de Contactos</h3>
+    <div class="my-2 content-blur-no-full">
+        <label for="search">Buscar:</label>
+        <input type="search" x-model="search" id="search">
+    </div>
+{% endblock %}
+
+{% block th %}
+    <th>Localización</th>
+    <th>Empresa</th>
+    <th>Nombre</th>
+    <th>Departamento</th>
+    <th>Puesto</th>
+{% endblock %}
+
+{% block content %}
+    {% for contact in contacts %}
+        <tr x-data="context_menu" @contextmenu.prevent="display()" x-cloak>
+            <td>{{ contact.location }}</td>
+            <td>{{ contact.company }}</td>
+            <td>{{ contact.full_name }}</td>
+            <td>{{ contact.departament }}</td>
+            <td>{{ contact.position }}</td>
+            <td>
+                {% #context %}
+                <li>
+                    <a href="{% url 'directory:directory-detail' contact.slug %}">
+                        <i class="fa-solid fa-circle-info"></i>
+                        Detalles
+                    </a>
+                </li>
+                    {% if perms.directory.change_directory and perms.directory.delete_directory %}
+                        <li>
+                            <a href="{% url 'directory:directory-update' contact.slug %}">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                                Actualizar
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'directory:directory-delete' contact.slug %}">
+                                <i class="fa-solid fa-trash"></i>
+                                Eliminar
+                            </a>
+                        </li>
+                    {% endif %}
+                {% /context %}
+            </td>
+        </tr>
+    {% endfor %}
+{% endblock %}
+
+{% block sc %}
+    <script src="{% static 'js/menuContext.js' %}"></script>
+    <script src="{% static 'js/search.js' %}"></script>
+{% endblock %}

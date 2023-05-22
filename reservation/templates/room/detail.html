@@ -1,0 +1,25 @@
+{% extends 'master.html' %}
+{% load column %}
+
+{% block title %}Detalles::{{ room.name }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-formulario bg-no-repeat bg-cover min-h-full">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Detalles</h3>
+        <div class="content-blur-no-full">
+            {% label room 'name' %}
+            {% label room 'location' %}
+            <label class="bg-white"><strong style="color: {{ room.color }}">Este es el color elegido</strong></label>
+            <div class="flex justify-around mt-2">
+                <a href="{% url 'reservation:room-update' room.slug %}" class="link">
+                    {% include 'layouts/icon.html' with name='update' %}
+                    Actualizar
+                </a>
+                <a href="{% url 'reservation:room-delete' room.slug %}" class="link">
+                    {% include 'layouts/icon.html' with name='delete' %}
+                    Eliminar
+                </a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

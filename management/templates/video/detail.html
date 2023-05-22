@@ -1,0 +1,32 @@
+{% extends 'master.html' %}
+{% load column %}
+
+{% block title %}Detalles Video::{{ video.name }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-detail bg-cover bg-no-repeat h-full p-2">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Detalles</h3>
+        <div class="content-blur-no-full">
+            {% label video 'name' %}
+            {% label video 'uri_video' %}
+            <div class="detail">
+                <label>Vista Previa:</label>
+                <div class="flex justify-center">
+                    <video src="{{ video.uri_video.url }}" controls width="500" class=></video>
+                </div>
+            </div>
+            {% label video 'description' %}
+            {% label video 'area' %}
+            <div class="flex justify-around mt-2">
+                <a href="{% url 'management:video-update' video.slug %}" class="link">
+                    {% include 'layouts/icon.html' with name='update' %}
+                    Actualizar
+                </a>
+                <a href="{% url 'management:video-delete' video.slug %}" class="link">
+                    {% include 'layouts/icon.html' with name='delete' %}
+                    Eliminar
+                </a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

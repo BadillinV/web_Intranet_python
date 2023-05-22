@@ -1,0 +1,10 @@
+{% extends 'master.html' %}
+
+{% block title %}Editar:{{ gazette.name }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-formulario bg-cover bg-no-repeat h-full p-2">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Actualizar Gaceta</h3>
+        {% include 'layouts/form-files.html' with instuctions='Realice los cambios pertinentes' btn='Actualizar Gaceta' btn_st='warning' form_class='col-3' %}
+    </div>
+{% endblock %}

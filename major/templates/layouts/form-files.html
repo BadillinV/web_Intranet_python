@@ -1,0 +1,13 @@
+<form method="post" enctype="multipart/form-data" class="{{ form_class }}">
+    {% csrf_token %}
+    <legend>{{ instructions }}</legend>
+    {{ form.as_div }}
+    <button class="{{ btn_st }} col-span-full">
+        {% if btn_st == 'success' or btn_st == 'warning' %}
+            {% include 'layouts/icon.html' with name='save' %}
+        {% elif btn_st == 'delete' %}
+            {% include 'layouts/icon.html' with name='delete' %}
+        {% endif %}
+        {{ btn }}
+    </button>
+</form>

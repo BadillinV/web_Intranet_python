@@ -1,0 +1,10 @@
+{% extends 'master.html' %}
+
+{% block title %}Nueva Imagen{% endblock %}
+
+{% block main %}
+    <div class="container bg-formulario bg-cover bg-no-repeat h-full">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Subir nueva imagen</h3>
+        {% include 'layouts/form-files.html' with instuctions='Completa los campos requeridos' btn='Subir Imagen' btn_st='success' form_class='col-3' %}
+    </div>
+{% endblock %}

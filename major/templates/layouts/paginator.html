@@ -1,0 +1,25 @@
+{% if is_paginated %}
+    <div class="pagination">
+        <span class="step-links">
+            {% if page_obj.has_previous %}
+                <div class="mr-3">
+                    <a href="?page=1"><i class="fa-duotone fa-backward"></i> Primera</a>
+                    <a href="?page={{ page_obj.previous_page_number }}"><i
+                            class="fa-solid fa-caret-left"></i>anterior</a>
+                </div>
+            {% endif %}
+
+            <span class="current-page">
+                (Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }})
+            </span>
+
+            {% if page_obj.has_next %}
+                <div class="ml-3">
+                    <a href="?page={{ page_obj.next_page_number }}">siguiente <i
+                            class="fa-solid fa-caret-right"></i></a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}">Último <i class="fa-duotone fa-forward"></i></a>
+                </div>
+            {% endif %}
+        </span>
+    </div>
+{% endif %}

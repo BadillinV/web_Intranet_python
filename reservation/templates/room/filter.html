@@ -1,0 +1,16 @@
+{% extends 'master.html' %}
+
+{% block title %}Buscar{% endblock %}
+
+{% block main %}
+    {% #search distribution="col-3" filter=filtro %}
+    {% for element in filtro.qs %}
+        <p>{{ element.name }}</p>
+        <p>{{ element.location }}</p>
+        <a href="{% url 'reservation:room-detail' element.slug %}" class="link">
+            {% include 'layouts/icon.html' with name='detail' %}
+            Detalles
+        </a>
+    {% endfor %}
+    {% /search %}
+{% endblock %}

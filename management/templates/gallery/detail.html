@@ -1,0 +1,31 @@
+{% extends 'master.html' %}
+{% load column %}
+
+{% block title %}Detalles::{{ image.name }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-detail bg-cover bg-no-repeat h-full p-2">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Detalles</h3>
+        <aside class="content-blur-no-full">
+            {% label image 'name' %}
+            {% label image 'uri_img' %}
+            {% label image 'area' %}
+            <div class="detail">
+                <label>Vista Previa:</label>
+                <div class="flex justify-center">
+                    <img src="{{ image.uri_img.url }}" width="200">
+                </div>
+            </div>
+            <div class="flex justify-around mt-2">
+                <a href="{% url 'management:gallery-update' image.slug %}" class="link">
+                    {% include 'layouts/icon.html' with name='update' %}
+                    Actualizar
+                </a>
+                <a href="{% url 'management:gallery-delete' image.slug %}" class="link">
+                    {% include 'layouts/icon.html' with name='delete' %}
+                    Eliminar
+                </a>
+            </div>
+        </aside>
+    </div>
+{% endblock %}

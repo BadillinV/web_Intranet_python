@@ -1,0 +1,54 @@
+{% extends 'layouts/table.html' %}
+{% load static %}
+
+{% block title %}Lista de Salas{% endblock %}
+
+{% block before %}
+    <h3 class="main-title text-right tracking-in-contract-bck-bottom">Salas Registradas</h3>
+    <div class="content-blur-no-full my-2">
+        <a href="{% url 'reservation:room-filter' %}" class="link">
+            {% include 'layouts/icon.html' with name='search' %}
+            Buscar
+        </a>
+    </div>
+{% endblock %}
+
+{% block th %}
+    <th>Nombre</th>
+    <th>Ubicación</th>
+{% endblock %}
+
+{% block content %}
+    {% for room in rooms %}
+        <tr x-data="context_menu" @contextmenu.prevent="display()" x-cloak>
+            <td>{{ room.name }}</td>
+            <td>{{ room.location }}</td>
+            <td>
+                {% #context %}
+                <li>
+                    <a href="{% url 'reservation:room-detail' room.slug %}">
+                        {% include 'layouts/icon.html' with name='detail' %}
+                        Detalles
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'reservation:room-update' room.slug %}">
+                        {% include 'layouts/icon.html' with name='update' %}
+                        Actualizar
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'reservation:room-delete' room.slug %}">
+                        {% include 'layouts/icon.html' with name='delete' %}
+                        Eliminar
+                    </a>
+                </li>
+                {% /context %}
+            </td>
+        </tr>
+    {% endfor %}
+{% endblock %}
+
+{% block sc %}
+    <script src="{% static 'js/menuContext.js' %}"></script>
+{% endblock %}

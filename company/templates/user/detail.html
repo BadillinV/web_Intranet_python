@@ -1,0 +1,31 @@
+{% extends 'master.html' %}
+{% load column %}
+
+{% block title %}Detalles::{{ user.username }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-detail bg-cover bg-no-repeat p-2">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Detalles</h3>
+        <aside class="content-blur-no-full">
+            {% label user 'first_name' %}
+            {% label user 'last_name' %}
+            {% label user 'username' %}
+            {% label user 'email' %}
+            {% label user 'is_superuser' %}
+            {% label user 'is_active' %}
+            {% label user 'company' %}
+            {% label user 'areas' %}
+            {% label user 'groups' %}
+            <div class="flex justify-around w-full mt-2">
+                <a class="link" href="{% url 'company:user-update' user.slug %}">
+                    {% include 'layouts/icon.html' with name='update' %}
+                    Actualizar
+                </a>
+                <a class="link" href="{% url 'company:user-delete' user.slug %}">
+                    {% include 'layouts/icon.html' with name='delete' %}
+                    Eliminar
+                </a>
+            </div>
+        </aside>
+    </div>
+{% endblock %}

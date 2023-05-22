@@ -1,0 +1,18 @@
+{% extends 'master.html' %}
+
+{% block title %}Eliminar::{{ company.name }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-delete bg-cover rounded-lg h-full">
+        <h3 class="main-title text-left tracking-in-contract-bck-bottom">Confirmación De Eliminación</h3>
+        <form method="post" class="del">
+            <legend>Para la empresa llamada <strong>`{{ company.name }}`</strong>
+            </legend>
+            {% csrf_token %}
+            <button class="mt-2 danger">
+                {% include 'layouts/icon.html' with name='delete' %}
+                Eliminar Empresa
+            </button>
+        </form>
+    </div>
+{% endblock %}

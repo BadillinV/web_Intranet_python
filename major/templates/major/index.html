@@ -1,0 +1,28 @@
+{% extends 'master.html' %}
+{% load static %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block main %}
+    <div class="h-full bg-main-bg bg-cover">
+        <div class="backdrop-blur bg-white/30 h-full">
+            <h1 class="py-2 text-center text-bg bg-gradient-to-t from-sky-500 to-blue-700 focus-in-expand-fwd">Intranet
+                Corporativa</h1>
+            {% if user.is_authenticated %}
+                <h6 class="text-center">Bienvenido: <strong
+                        class="underline decoration-blue-600 font-dancing text-2xl">{{ user.get_full_name }}</strong>
+                </h6>
+            {% else %}
+                <h6 class="text-center text-blue-500">Bienvenido</h6>
+                <p class="text-3xl text-indigo-800 font-dancing font-bold ml-10 py-6">Por favor, ingresa tus
+                    credenciales para ver el
+                    contenido</p>
+            {% endif %}
+        </div>
+    </div>
+    {% block context %}
+        {% with True as overflow %}
+            {{ block.super }}
+        {% endwith %}
+    {% endblock %}
+{% endblock %}

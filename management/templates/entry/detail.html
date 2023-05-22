@@ -1,0 +1,25 @@
+{% extends 'master.html' %}
+{% load column %}
+
+{% block title %}Detalles::{{ entry.name }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-formulario bg-cover bg-no-repeat h-full">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Detalles</h3>
+        <section class="content-blur-no-full">
+            {% label entry 'name' %}
+            {% label entry 'description' %}
+            {% label entry 'section' %}
+            <div class="flex justify-around mt-2">
+                <a href="{% url 'management:entry-update' entry.slug %}" class="link">
+                    {% include 'layouts/icon.html' with name='update' %}
+                    Actualizar
+                </a>
+                <a href="{% url 'management:entry-delete' entry.slug %}" class="link">
+                    {% include 'layouts/icon.html' with name='delete' %}
+                    Eliminar
+                </a>
+            </div>
+        </section>
+    </div>
+{% endblock %}

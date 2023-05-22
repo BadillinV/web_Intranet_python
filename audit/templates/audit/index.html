@@ -1,0 +1,50 @@
+{% extends 'layouts/table.html' %}
+
+{% block title %}Auditoria{% endblock %}
+
+{% block before %}
+    <h3 class="main-title text-right tracking-in-contract-bck-bottom">Registro del Sistema</h3>
+{% endblock %}
+
+{% block th %}
+    <th>Fecha y Hora</th>
+    <th>Usuario</th>
+    <th>Acción</th>
+    <th>Modelo</th>
+    <th>Valores Anteriores</th>
+    <th>Valores Nuevos</th>
+{% endblock %}
+
+{% block content %}
+    {% for logEntry in logEntries %}
+        <tr>
+            <td>{{ logEntry.timestamp }}</td>
+            <td>
+                {% if logEntry.actor.get_full_name %}
+                    {{ logEntry.actor.get_full_name }}
+                {% else %}
+                    {{ logEntry.actor }}
+                {% endif %}
+            </td>
+            <td>{{ logEntry.get_action_display }}</td>
+            <td>{{ logEntry.content_type.model }}</td>
+            <td>
+                {% for key, value in logEntry.changes_dict.items %}
+                    <p>
+                        <strong>{{ key }}:</strong>
+                        {{ value.0 }}
+                    </p>
+                {% endfor %}
+            </td>
+            <td>
+                {% for key, value in logEntry.changes_dict.items %}
+                    <p>
+                        <strong>{{ key }}:</strong>
+                        {{ value.1 }}
+                    </p>
+                {% endfor %}
+            </td>
+            <td></td>
+        </tr>
+    {% endfor %}
+{% endblock %}

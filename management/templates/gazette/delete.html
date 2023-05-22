@@ -1,0 +1,17 @@
+{% extends 'master.html' %}
+
+{% block title %}Eliminar::{{ gazette.name }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-delete bg-cover bg-no-repeat h-full p-2">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Confirmar eliminación</h3>
+        <form method="post" class="del">
+            {% csrf_token %}
+            <legend>Por favor, confirme la eliminación de la gaceta <strong>`{{ gazette.name }}`</strong></legend>
+            <button class="danger mt-2">
+                {% include 'layouts/icon.html' with name='delete' %}
+                Confirmar
+            </button>
+        </form>
+    </div>
+{% endblock %}

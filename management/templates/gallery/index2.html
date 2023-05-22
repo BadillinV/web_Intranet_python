@@ -1,0 +1,36 @@
+{% extends 'master.html' %}
+
+{% block title %}Galería{% endblock %}
+
+{% block main %}
+    <div class="container bg-media bg-center bg-cover min-h-full">
+        <h3 class="main-title text-center tracking-in-contract-bck-bottom">Galería</h3>
+        {% if user.is_superuser %}
+            {% for area in areas|dictsort:'name' %}
+                {% if area.gallery.all %}
+                    <div class="p-3 content-blur-no-full even:bg-blue-900/20 mb-2">
+                        <h5 class="my-2 text-lime-500">{{ area.name }}-{{ area.company.name }}</h5>
+                        <div class="grid grid-cols-4 gap-3">
+                            {% for g in area.gallery.all %}
+                                <img src="{{ g.uri_img.url }}" alt="{{ g.name }}">
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% else %}
+            {% for area in user.company.areas.all|dictsort:'name' %}
+                {% if area.gallery.all %}
+                    <div class="p-3 content-blur-no-full even:bg-blue-900/20 mb-2">
+                        <h5 class="my-2 text-lime-500">{{ area.name }}</h5>
+                        <div class="grid grid-cols-4 gap-3">
+                            {% for g in area.gallery.all %}
+                                <img src="{{ g.uri_img.url }}" alt="{{ g.name }}">
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    </div>
+{% endblock %}

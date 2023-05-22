@@ -1,0 +1,10 @@
+{% extends 'master.html' %}
+
+{% block title %}Nuevo Usuario{% endblock %}
+
+{% block main %}
+    <div class="container bg-formulario rounded-lg">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Registrar Nuevo Usuario</h3>
+        {% include 'layouts/form.html' with instructions='Complete el siguiente formulario' btn='Crear Usuario' btn_st='success' form_class='col-2' view=False %}
+    </div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'master.html' %}
+
+{% block title %}Actualizar::{{ contact.full_name }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-formulario bg-cover bg-center min-h-full">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Actualizar</h3>
+        {% include 'layouts/form.html' with instructions='Realice los cambios pertinentes' btn='Gardar Cambios' btn_st='warning' form_class='col-3' view=False %}
+    </div>
+{% endblock %}

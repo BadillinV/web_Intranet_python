@@ -1,0 +1,17 @@
+{% extends 'master.html' %}
+{% load static %}
+
+{% block title %}Gaceta{% endblock %}
+
+{% block main %}
+    <div class="container bg-gazette bg-cover bg-center bg-no-repeat min-h-full">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Gaceta</h3>
+        <div id="viewer" x-data="documents" x-init="init_view('{% if gazette %}{{ gazette.uri_file.url }}{% else %}{{ user.company.gazettes.last.uri_file.url }}{% endif %}', 'False')"
+             class="h-[38.75rem]">
+        </div>
+    </div>
+{% endblock %}
+
+{% block sc %}
+    <script src="{% static 'js/viewer.js' %}"></script>
+{% endblock %}

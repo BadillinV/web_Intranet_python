@@ -1,0 +1,51 @@
+{% extends 'layouts/table.html' %}
+{% load static %}
+
+{% block title %}Empresas Registradas{% endblock %}
+
+{% block before %}
+    <h3 class="main-title tracking-in-contract-bck-bottom">Empresas</h3>
+    <div class="content-blur-no-full my-2">
+        <a href="{% url 'company:company-filter' %}" class="link">
+            {% include 'layouts/icon.html' with name='search' %}
+            Buscar
+        </a>
+    </div>
+{% endblock %}
+
+{% block th %}
+    <th>Razón Social</th>
+    <th>Logotipo</th>
+{% endblock %}
+{% block content %}
+    {% for company in companies %}
+        <tr x-data="context_menu" @contextmenu.prevent="display()" x-cloak>
+            <td>{{ company.name }}</td>
+            <td>
+                <div class="flex justify-center my-0.5">
+                    <img src="{{ company.uri_logo.url }}" alt="Logotipo Empresa" width="200">
+                </div>
+            </td>
+            <td>
+                {% #context %}
+                <li>
+                    {% include 'layouts/icon.html' with name='detail' %}
+                    <a href="{% url 'company:company-detail' company.slug %}">Detalles</a>
+                </li>
+                <li>
+                    {% include 'layouts/icon.html' with name='update' %}
+                    <a href="{% url 'company:company-update' company.slug %}">Actualizar</a>
+                </li>
+                <li>
+                    {% include 'layouts/icon.html' with name='delete' %}
+                    <a href="{% url 'company:company-delete' company.slug %}">Eliminar</a>
+                </li>
+                {% /context %}
+            </td>
+        </tr>
+    {% endfor %}
+{% endblock %}
+
+{% block sc %}
+    <script src="{% static 'js/menuContext.js' %}"></script>
+{% endblock %}

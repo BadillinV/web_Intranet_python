@@ -1,0 +1,7 @@
+{% for message in messages %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            notify("{{ message }}", "{{ message.tags }}")
+        });
+    </script>
+{% endfor %}

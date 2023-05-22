@@ -1,0 +1,19 @@
+{% extends 'master.html' %}
+
+{% block title %}Eliminar::{{ user.username }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-delete bg-cover bg-no-repeat h-full">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Eliminación de Usuario</h3>
+        <form method="post" class="del">
+            <legend>Confirme la eliminación del usuario</legend>
+            {% csrf_token %}
+            <label>Una vez eliminado el usuario <strong class="font-bold capitalize">`{{ user.username }}`</strong> no se podrá
+                recuperar</label>
+            <button class="danger">
+                {% include 'layouts/icon.html' with name='delete' %}
+                Confirmar
+            </button>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'master.html' %}
+
+{% block title %}Cambiar Password{% endblock %}
+
+{% block main %}
+    <div class="container bg-formulario bg-cover bg-no-repeat h-full">
+        <h3 class="main-title text-right">Reset Password</h3>
+        {% include 'layouts/form.html' with instructions='Completa los campos' btn='Reset' btn_st='success' form_class='col-2' view=False %}
+    </div>
+{% endblock %}

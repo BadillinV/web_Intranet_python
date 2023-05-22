@@ -1,0 +1,55 @@
+{% extends 'layouts/table.html' %}
+{% load static %}
+{% load column %}
+
+{% block title %}Secciones Registradas{% endblock %}
+
+{% block before %}
+    <h3 class="main-title text-right tracking-in-contract-bck-bottom">Secciones</h3>
+    <div class="content-blur-no-full my-2">
+        <a href="{% url 'management:section-filter' %}" class="link">
+            {% include 'layouts/icon.html' with name='search' %}
+            Buscar
+        </a>
+    </div>
+{% endblock %}
+
+{% block th %}
+    <th>Nombre Sección</th>
+    <th>Área</th>
+{% endblock %}
+
+{% block content %}
+    {% for section in sections %}
+        <tr x-data="context_menu" @contextmenu.prevent="display()" x-cloak>
+            <td>{{ section.name }}</td>
+            <td>{{ section.area }}</td>
+            <td>
+                {% #context %}
+                <li>
+                    <a href="{% url 'management:section-detail' section.slug %}">
+                        {% include 'layouts/icon.html' with name='detail' %}
+                        Detalles
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'management:section-update' section.slug %}">
+                        {% include 'layouts/icon.html' with name='update' %}
+                        Actualizar
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'management:section-delete' section.slug %}">
+                        {% include 'layouts/icon.html' with name='delete' %}
+                        Eliminar
+                    </a>
+                </li>
+                {% /context %}
+            </td>
+        </tr>
+    {% endfor %}
+{% endblock %}
+
+{% block sc %}
+    <script src="{% static 'js/menuContext.js' %}"></script>
+{% endblock %}

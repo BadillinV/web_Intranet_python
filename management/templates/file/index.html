@@ -1,0 +1,63 @@
+{% extends 'master.html' %}
+{% load static %}
+{% load urls %}
+
+{% block title %}Archivos::{{ entry.name }}{% endblock %}
+
+{% block main %}
+    <div class="container {% if not entry.section.bg %}bg-files{% endif %}  bg-cover bg-no-repeat min-h-full p-2"
+         {% if entry.section.bg %}style="background-image: url('{{ entry.section.bg.url }}')" {% endif %}>
+        <h3 class="main-title text-center tracking-in-expand">Grupo: {{ entry.name }} </h3>
+
+        <div class="grid grid-cols-1 gap-2 content-blur">
+            {% if files %}
+                {% for file in files %}
+                    <div>
+                        <h6 x-data="context_menu" @contextmenu.prevent="display(normal=true)" x-cloak
+                            class="text-cyan-600">
+                            {{ file.name }}
+                            {% if perms.management.change_file and perms.management.delete_file %}
+                                {% #context %}
+                                <li>
+                                    <a href="{% url 'management:file-detail' file.slug %}">
+                                        <i class="fa-solid fa-circle-info"></i>
+                                        Detalles
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{% url 'management:file-update' file.slug %}">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                        Editar
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{% url 'management:file-delete' file.slug %}">
+                                        <i class="fa-solid fa-trash"></i>
+                                        Eliminar
+                                    </a>
+                                </li>
+                                {% /context %}
+                            {% endif %}
+                        </h6>
+                        <p class="font-light text-yellow-300 text-justify">{{ file.description }}</p>
+                        {% if file.protected %}
+                            <span class="font-light text-xs text-right p-1 w-full text-red-700 block">El archivo está protegido, no se podrá descargar</span>
+                        {% endif %}
+                        <div id="viewer" x-data="documents"
+                             x-init="init_view('{{ file.uri_file.url }}', '{{ file.protected }}')"
+                             class="h-[37.5rem]">
+                        </div>
+                        {% include 'layouts/paginator.html' %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <h6 class="text-sm text-red-700 text-center">NO SE HAN CARGADO ARCHIVOS</h6>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block sc %}
+    <script src="{% static 'js/menuContext.js' %}"></script>
+    <script src="{% static 'js/viewer.js' %}"></script>
+{% endblock %}

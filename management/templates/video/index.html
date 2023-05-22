@@ -1,0 +1,58 @@
+{% extends 'layouts/table.html' %}
+{% load static %}
+
+{% block title %}Videos Registrados{% endblock %}
+
+{% block before %}
+    <h3 class="main-title text-right tracking-in-contract-bck-bottom">Videos Registrados</h3>
+    <div class="backdrop-blur p-3 flex justify-around">
+        <a href="{% url 'management:video-view' %}" class="link">
+            {% include 'layouts/icon.html' with name='video' %}
+            Ver Videos
+        </a>
+        <a href="{% url 'management:video-filter' %}" class="link">
+            {% include 'layouts/icon.html' with name='search' %}
+            Buscar
+        </a>
+    </div>
+{% endblock %}
+
+{% block th %}
+    <th>Nombre Identificativo</th>
+    <th>Área</th>
+{% endblock %}
+
+{% block content %}
+    {% for video in videos %}
+        <tr x-data="context_menu" @contextmenu.prevent="display()" x-cloak>
+            <td>{{ video.name }}</td>
+            <td>{{ video.area }}</td>
+            <td>
+                {% #context %}
+                <li>
+                    <a href="{% url 'management:video-detail' video.slug %}">
+                        {% include 'layouts/icon.html' with name='detail' %}
+                        Detalles
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'management:video-update' video.slug %}">
+                        {% include 'layouts/icon.html' with name='update' %}
+                        Actualizar
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'management:video-delete' video.slug %}">
+                        {% include 'layouts/icon.html' with name='delete' %}
+                        Eliminar
+                    </a>
+                </li>
+                {% /context %}
+            </td>
+        </tr>
+    {% endfor %}
+{% endblock %}
+
+{% block sc %}
+    <script src="{% static 'js/menuContext.js' %}"></script>
+{% endblock %}

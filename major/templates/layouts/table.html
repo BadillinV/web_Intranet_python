@@ -1,0 +1,27 @@
+{% extends 'master.html' %}
+
+{% block main %}
+    <div class="container bg-resume bg-cover py-5 h-full"
+         {% if request.resolver_match.url_name == 'directory-index' %}x-data="search"{% endif %}>
+        {% block before %}
+        {% endblock %}
+        <div class=" backdrop-blur-3xl rounded-lg p-5 h-[38.75rem] overflow-auto">
+            <table>
+                <thead>
+                <tr>
+                    {% block th %}
+                    {% endblock %}
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                {% block content %}
+                {% endblock %}
+                </tbody>
+            </table>
+                {% include 'layouts/paginator.html' %}
+        </div>
+        {% block after %}
+        {% endblock %}
+    </div>
+{% endblock %}

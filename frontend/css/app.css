@@ -1,0 +1,502 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@100;300;400;700&family=Dancing+Script:wght@400;700&family=IBM+Plex+Sans:wght@100;300;400;700&family=Nunito+Sans:wght@200;300;400;700&display=swap');
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+html {
+    @apply box-border bg-cyan-50/30;
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+body {
+    @apply font-barlow font-normal my-4;
+}
+
+html, body {
+    @apply h-full;
+}
+
+.first {
+    @apply grid grid-cols-6 gap-x-3;
+}
+
+h1 {
+    @apply font-ibm font-bold text-6xl;
+}
+
+h2 {
+    @apply font-ibm font-bold text-5xl;
+}
+
+h3 {
+    @apply font-ibm font-bold text-4xl;
+}
+
+h4 {
+    @apply font-ibm font-bold text-3xl;
+}
+
+h5 {
+    @apply font-ibm font-bold text-2xl;
+}
+
+h6 {
+    @apply font-ibm font-bold text-xl;
+}
+
+main, nav {
+    @apply min-h-[98%] max-h-[98%] shadow-xl shadow-slate-300;
+}
+
+
+/*Estilos de la barra de menú*/
+
+nav {
+    @apply flex flex-col py-3 text-xs font-light bg-gray-100 rounded-md overflow-y-auto;
+}
+
+nav aside {
+    @apply w-full border bg-blue-50 p-2;
+}
+
+nav ul {
+    @apply w-full py-1 bg-indigo-100;
+}
+
+nav li {
+    @apply flex justify-end p-0.5;
+}
+
+nav div {
+    @apply w-full flex justify-center items-center text-indigo-600 hover:cursor-pointer;
+}
+
+nav div i {
+    @apply mr-2;
+}
+
+nav a {
+    @apply text-blue-700 hover:font-bold;
+}
+
+nav a i {
+    @apply mr-1;
+}
+
+a.active {
+    @apply font-bold underline;
+}
+
+/*Links*/
+
+.link {
+    @apply text-indigo-700 font-barlow hover:cursor-pointer hover:text-indigo-900;
+}
+
+/*Estilos del formulario*/
+
+form {
+    @apply min-w-[25.5rem] p-3 backdrop-blur-3xl rounded-lg;
+}
+
+form.del {
+    @apply flex flex-col items-center;
+}
+
+.col-1 {
+    @apply grid grid-cols-1 gap-1.5 justify-items-center content-center;
+}
+
+.col-2 {
+    @apply grid grid-cols-2 gap-1.5 justify-items-center content-center;
+}
+
+.col-3 {
+    @apply grid grid-cols-3 gap-1.5 justify-items-center content-center;
+}
+
+.col-4 {
+    @apply grid grid-cols-4 gap-1.5 justify-items-center content-center;
+}
+
+.col-5 {
+    @apply grid grid-cols-5 gap-1.5 justify-items-center content-center;
+}
+
+.col-6 {
+    @apply grid grid-cols-6 gap-1.5 justify-items-center content-center;
+}
+
+form > div {
+    @apply text-white flex flex-col justify-center items-center w-3/4;
+}
+
+form div label {
+    @apply w-full;
+}
+
+form > div > a {
+    @apply text-emerald-500 hover:text-emerald-700;
+}
+
+legend {
+    @apply font-nunito font-medium text-xs  underline text-white col-span-full;
+}
+
+label {
+    @apply font-ibm font-light text-orange-500;
+}
+
+input {
+    @apply border-blue-900 bg-transparent border-2 rounded-tr-md rounded-b-md w-full p-1 text-sky-500 placeholder-cyan-600 focus:outline-blue-500 shadow-inner shadow-white/30;
+}
+
+input[type='checkbox'] {
+    @apply shadow-none  accent-indigo-500;
+}
+
+select {
+    @apply rounded-md text-sky-500 p-0.5 bg-blue-800/30;
+}
+
+textarea {
+    @apply rounded-md text-sky-600 bg-white/10 max-w-3xl p-3;
+}
+
+div:has(textarea) {
+    @apply col-span-full;
+}
+
+button {
+    @apply flex items-center border text-center font-semibold p-2 rounded-3xl hover:scale-105 max-w-fit;
+}
+
+button i {
+    @apply mr-1 text-base;
+}
+
+button.primary {
+    @apply border-white text-white bg-gradient-to-b from-blue-600 to-indigo-500 hover:ring-1 hover:ring-blue-700 hover:shadow-lg hover:shadow-indigo-800;
+}
+
+button.secondary {
+    @apply border-white text-white bg-gradient-to-b from-sky-600 to-violet-500 hover:ring-1 hover:ring-sky-700 hover:shadow-lg hover:shadow-sky-800;
+}
+
+button.success {
+    @apply border-white text-white bg-gradient-to-b from-green-600 to-lime-500 hover:ring-1 hover:ring-green-700 hover:shadow-lg hover:shadow-green-800;
+}
+
+button.warning {
+    @apply border-white text-white bg-gradient-to-b from-yellow-600 to-amber-500 hover:ring-1 hover:ring-yellow-700 hover:shadow-lg hover:shadow-yellow-800;
+}
+
+button.danger {
+    @apply border-white text-white bg-gradient-to-b from-red-600 to-red-500 hover:ring-1 hover:ring-red-700 hover:shadow-lg hover:shadow-orange-600;
+}
+
+button.calendar {
+    @apply border-white text-white bg-gradient-to-b from-orange-600 to-orange-500 hover:ring-1 hover:ring-orange-700 hover:shadow-lg hover:shadow-red-600;
+}
+
+ul.errorlist {
+    @apply w-[18.75rem] flex flex-col my-2 p-1 list-decimal font-nunito font-bold text-xs text-justify text-red-600;
+}
+
+.helptext {
+    @apply font-barlow font-medium text-xs text-cyan-500 p-4;
+}
+
+/*Estilos menú contextual*/
+.contextmenu {
+    @apply absolute backdrop-blur-sm bg-black/70 rounded-xl;
+}
+
+.contextmenu ul {
+    @apply w-full p-3 font-bold text-sm text-center;
+}
+
+.contextmenu li {
+    @apply flex items-center m-1 p-1 border-b border-dotted border-indigo-600 last:border-none hover:scale-105 text-blue-600 hover:text-yellow-300;
+}
+
+.contextmenu i {
+    @apply mr-1 text-xs;
+}
+
+/*Calendario*/
+
+.today {
+    @apply bg-sky-500 text-white;
+}
+
+.table-calendar {
+    @apply border-collapse w-full h-[31.25rem];
+}
+
+.th-calendar,
+.td-calendar {
+    @apply text-center p-0.5 align-middle min-h-[1.8rem] ;
+}
+
+.table-calendar tbody tr {
+    @apply odd:bg-blue-300/50 even:bg-indigo-300/50;
+}
+
+.th-calendar {
+    @apply font-bold;
+}
+
+.a-calendar {
+    @apply p-4 rounded-[50%];
+}
+
+.calendar-select {
+    @apply hover:bg-red-700 hover:text-white hover:cursor-pointer;
+}
+
+.button-calendar {
+    @apply focus:outline-none  active:translate-y-1;
+}
+
+/*Tablas*/
+
+table {
+    @apply table-auto w-full;
+}
+
+thead {
+    @apply text-center text-yellow-400 bg-white/20;
+}
+
+tbody {
+    @apply text-white;
+}
+
+tr {
+    @apply odd:bg-sky-100/40 even:bg-indigo-100/40;
+}
+
+td {
+    @apply text-center align-middle;
+}
+
+/* Paginados */
+
+.pagination {
+    @apply flex justify-center mt-2 p-2 bg-black/20;
+}
+
+.step-links {
+    @apply font-ibm font-bold text-amber-50 flex justify-around;
+}
+
+.current-page {
+    @apply underline;
+}
+
+/*Utilidades*/
+
+.text-bg {
+    @apply bg-clip-text text-transparent;
+}
+
+.content-blur {
+    @apply h-full backdrop-blur-3xl bg-white/30 p-3 rounded-md;
+}
+
+.content-blur-no-full {
+    @apply backdrop-blur-3xl bg-white/30 p-3 rounded-md;
+}
+
+.main-title {
+    @apply bg-clip-text text-transparent text-right bg-gradient-to-tr from-emerald-400 to-teal-700 py-4 capitalize overline decoration-lime-600
+    decoration-double decoration-1 shadow-green-600;
+    text-shadow: 2px 2px 3px rgba(21, 173, 44, 0.3);
+}
+
+.group-title {
+    @apply text-transparent bg-clip-text bg-gradient-to-br from-sky-600 to-indigo-700 py-5 underline decoration-blue-700;
+}
+
+video {
+    @apply rounded;
+}
+
+/*Vista Contenido*/
+.target {
+    @apply odd:bg-sky-700/40 even:bg-violet-700/40 backdrop-blur-md rounded text-yellow-100 p-3 animate-pulse hover:cursor-pointer hover:text-sky-500;
+}
+
+.target h6 {
+    @apply text-center underline decoration-dashed decoration-cyan-800;
+}
+
+.target p {
+    @apply font-dancing font-light text-justify;
+}
+
+/*Vistas detail*/
+.detail {
+    @apply border-b border-red-600 border-dashed my-2 p-1;
+}
+
+.detail > label {
+    @apply italic text-lg underline;
+}
+
+
+.detail > p {
+    @apply font-ibm text-white;
+}
+
+/*Listas Ordenadas*/
+
+ol {
+    @apply list-decimal text-white p-5;
+}
+
+/*Carousel*/
+
+.carousel {
+    @apply relative overflow-hidden w-[37.5rem];
+}
+
+.carousel-container {
+    @apply flex w-full h-full transition ease-in duration-500;
+}
+
+.carousel img {
+    @apply w-full h-auto m-0;
+}
+
+.prev-btn, .next-btn {
+    @apply absolute top-[50%] translate-y-[-50%] text-sm text-yellow-300 backdrop-blur-sm bg-black/20 cursor-pointer;
+}
+
+.prev-btn {
+    @apply left-1;
+}
+
+.next-btn {
+    @apply right-1;
+}
+
+/* Mensajes */
+
+ul .message {
+    @apply p-1 text-yellow-400 backdrop-blur-sm mt-1;
+}
+
+/*Animaciones*/
+
+.tracking-in-expand {
+    animation: tracking-in-expand 1.7s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;
+}
+
+@keyframes tracking-in-expand {
+    0% {
+        letter-spacing: -0.5em;
+        opacity: 0;
+    }
+    40% {
+        opacity: 0.6;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.focus-in-expand-fwd {
+    animation: focus-in-expand-fwd 1.2s cubic-bezier(0.250, 0.460, 0.450, 0.940) backwards;
+}
+
+@keyframes focus-in-expand-fwd {
+    0% {
+        letter-spacing: -0.5em;
+        transform: translateZ(-800px);
+        filter: blur(12px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateZ(0);
+        filter: blur(0);
+        opacity: 1;
+    }
+}
+
+.tracking-in-contract-bck-bottom {
+    -webkit-animation: tracking-in-contract-bck-bottom 2s cubic-bezier(0.215, 0.610, 0.355, 1.000) forwards;
+    animation: tracking-in-contract-bck-bottom 2s cubic-bezier(0.215, 0.610, 0.355, 1.000) forwards;
+}
+
+@-webkit-keyframes tracking-in-contract-bck-bottom {
+    0% {
+        letter-spacing: 1em;
+        -webkit-transform: translateZ(400px) translateY(300px);
+        transform: translateZ(400px) translateY(300px);
+        opacity: 0;
+    }
+    40% {
+        opacity: 0.6;
+    }
+    100% {
+        -webkit-transform: translateZ(0) translateY(0);
+        transform: translateZ(0) translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes tracking-in-contract-bck-bottom {
+    0% {
+        letter-spacing: 1em;
+        -webkit-transform: translateZ(400px) translateY(300px);
+        transform: translateZ(400px) translateY(300px);
+        opacity: 0;
+    }
+    40% {
+        opacity: 0.6;
+    }
+    100% {
+        -webkit-transform: translateZ(0) translateY(0);
+        transform: translateZ(0) translateY(0);
+        opacity: 1;
+    }
+}
+
+.tracking-in-contract {
+    -webkit-animation: tracking-in-contract 1.5s cubic-bezier(0.600, -0.280, 0.735, 0.045) forwards;
+    animation: tracking-in-contract 1.5s cubic-bezier(0.600, -0.280, 0.735, 0.045) forwards;
+}
+
+@-webkit-keyframes tracking-in-contract {
+    0% {
+        letter-spacing: 1em;
+        opacity: 0;
+    }
+    40% {
+        opacity: 0.6;
+    }
+    100% {
+        letter-spacing: normal;
+        opacity: 1;
+    }
+}
+
+@keyframes tracking-in-contract {
+    0% {
+        letter-spacing: 1em;
+        opacity: 0;
+    }
+    40% {
+        opacity: 0.6;
+    }
+    100% {
+        letter-spacing: normal;
+        opacity: 1;
+    }
+}
+

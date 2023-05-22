@@ -1,0 +1,17 @@
+{% extends 'master.html' %}
+
+{% block title %}Buscar{% endblock %}
+
+{% block main %}
+    {% #search distribution="col-4" filter=filtro %}
+    {% for element in filtro.qs %}
+        <p>{{ element.name }}</p>
+        <p>{{ element.description }}</p>
+        <p>{{ element.area }}</p>
+        <a href="{% url 'management:video-detail' element.slug %}" class="link">
+            {% include 'layouts/icon.html' with name='detail' %}
+            Detalles
+        </a>
+    {% endfor %}
+    {% /search %}
+{% endblock %}

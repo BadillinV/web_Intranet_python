@@ -1,0 +1,19 @@
+{% extends 'master.html' %}
+
+{% block title %}Eliminar::Reservación{% endblock %}
+
+{% block main %}
+    <div class="container bg-detail bg-cover bg-center bg-no-repeat min-h-full">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Confirmación de la reserva</h3>
+        <form method="post" class="del">
+            {% csrf_token %}
+            <legend>Confirme la eliminación de su reserva, en la sala <strong style="color: {{ reservation.room.color }}">`{{ reservation.room }}`</strong>, en un
+                horario de
+                <strong>`{{ reservation }}`</strong></legend>
+            <button class="danger mt-2">
+                {% include 'layouts/icon.html' with name='delete' %}
+                Confirmar
+            </button>
+        </form>
+    </div>
+{% endblock %}

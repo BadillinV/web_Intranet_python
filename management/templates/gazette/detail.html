@@ -1,0 +1,35 @@
+{% extends 'master.html' %}
+{% load static %}
+{% load column %}
+
+{% block title %}Detalles::{{ gazette.name }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-detail bg-cover bg-no-repeat p-2">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Detalles</h3>
+        <aside class="content-blur-no-full">
+            {% label gazette 'name' %}
+            {% label gazette 'uri_file' %}
+            <div class="detail">
+                <label>Vista Previa:</label>
+                <div id="viewer" x-data="documents" x-init="init_view('{{ gazette.uri_file.url }}', 'False')"
+                     class="h-96">
+                </div>
+            </div>
+            {% label gazette 'company' %}
+            <div class="flex justify-around mt-2">
+                <a class="link" href="{% url 'management:gazette-update' gazette.slug %}">
+                    {% include 'layouts/icon.html' with name='update' %}
+                    Actualizar
+                </a>
+                <a class="link" href="{% url 'management:gazette-delete' gazette.slug %}">
+                    {% include 'layouts/icon.html' with name='delete' %}
+                </a>
+            </div>
+        </aside>
+    </div>
+{% endblock %}
+
+{% block sc %}
+    <script src="{% static 'js/viewer.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,13 @@
+<aside x-data="dropdown">
+    <div @click="change()">
+        {% if tag %}
+            {{ icon|safe }}
+        {% else %}
+            <i class="{{ icon }}"></i>
+        {% endif %}
+        <p>{{ title }}</p>
+    </div>
+    <ul x-show="view">
+        {{ children }}
+    </ul>
+</aside>

@@ -1,0 +1,19 @@
+{% extends 'master.html' %}
+
+{% block title %}Confirmar Eliminación::{{ file.name }}{% endblock %}
+
+
+{% block main %}
+    <div class="container bg-delete bg-cover bg-no-repeat h-full">
+        <h3 class="main-title text-right">Confirmar Eliminación</h3>
+        <form method="post" class="del">
+            {% csrf_token %}
+            <legend>Realmente desea eliminar el archivo <strong>`{{ file.name }}`</strong></legend>
+            <p><strong>Descripción: </strong> {{ file.description }}</p>
+            <button class="mt-2 danger">
+                {% include 'layouts/icon.html' with name='delete' %}
+                Confirmar
+            </button>
+        </form>
+    </div>
+{% endblock %}

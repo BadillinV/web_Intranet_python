@@ -1,0 +1,32 @@
+{% extends 'master.html' %}
+{% load column %}
+
+{% block title %}Detalle::{{ company.name }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-detail bg-cover bg-no-repeat h-full">
+        <h3 class="text-right main-title tracking-in-contract-bck-bottom">Detalle</h3>
+        <div class="backdrop-blur bg-white/30 p-5 rounded">
+            <div class="ml-6">
+                {% label company 'name' %}
+                {% label company 'uri_logo' %}
+                <div class="detail">
+                    <label>Vista previa:</label>
+                    <div class="flex justify-center w-full">
+                        <img src="{{ company.uri_logo.url }}" alt="Logotipo Empresa" width="200">
+                    </div>
+                </div>
+                <div class="flex justify-around mt-2">
+                    <a class="link" href="{% url 'company:company-update' company.slug %}">
+                        {% include 'layouts/icon.html' with name='update' %}
+                        Actualizar
+                    </a>
+                    <a class="link" href="{% url 'company:company-delete' company.slug %}">
+                        {% include 'layouts/icon.html' with name='delete' %}
+                        Eliminar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

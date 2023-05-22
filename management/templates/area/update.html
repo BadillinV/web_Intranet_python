@@ -1,0 +1,14 @@
+{% extends 'master.html' %}
+
+{% block title %}Editar Area::{{ area.name }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-formulario bg-cover bg-no-repeat h-full">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Actualizar</h3>
+        <div class="w-full flex justify-evenly my-3 backdrop-blur-3xl bg-white/30">
+            <a class="link" href="https://fontawesome.com/icons" target="_blank">Obtener Iconos 1</a>
+            <a class="link" href="https://friconix.com/" target="_blank">Obtener Iconos 2</a>
+        </div>
+        {% include 'layouts/form-files.html' with instructions='Realice los cambios pertinentes' btn='Actualizar Área' btn_st='warning' form_class='col-2' %}
+    </div>
+{% endblock %}

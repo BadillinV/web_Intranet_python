@@ -1,0 +1,31 @@
+{% extends 'master.html' %}
+{% load column %}
+
+{% block title %}Detalles::{{ section.name }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-detail bg-cover bg-no-repeat h-full p-2">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Detalles</h3>
+        <aside class="content-blur-no-full">
+            {% label section 'name' %}
+            {% label section 'bg' %}
+            <div class="detail">
+                <label>Vista Previa</label>
+                <div class="flex justify-center">
+                    <img src="{{ section.bg.url }}" alt="Fondo de la sección" width="200">
+                </div>
+            </div>
+            {% label section 'area' %}
+            <div class="flex justify-around mt-2">
+                <a href="{% url 'management:section-update' section.slug %}" class="link">
+                    {% include 'layouts/icon.html' with name='update' %}
+                    Actualizar
+                </a>
+                <a href="{% url 'management:section-delete' section.slug %}" class="link">
+                    {% include 'layouts/icon.html' with name='delete' %}
+                    Eliminar
+                </a>
+            </div>
+        </aside>
+    </div>
+{% endblock %}

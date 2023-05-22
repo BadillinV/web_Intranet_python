@@ -1,0 +1,12 @@
+{% extends 'master.html' %}
+
+{% block title %}Nueva Empresa{% endblock %}
+
+{% block main %}
+    <div class="container bg-formulario bg-cover h-full py-5">
+        <h3 class="main-title tracking-in-contract-bck-bottom">Crear nueva empresa</h3>
+        <div class="flex justify-center items-center h-[90%]">
+            {% include 'layouts/form-files.html' with instructions='Complete el siguiente formulario, para crear una nueva empresa' btn='Guardar Empresa' form_class='col-2' btn_st='success' %}
+        </div>
+    </div>
+{% endblock %}

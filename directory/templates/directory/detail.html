@@ -1,0 +1,33 @@
+{% extends 'master.html' %}
+{% load column %}
+
+{% block title %}Detalles::{{ contact.full_name }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-detail bg-cover bg-center bg-no-repeat min-h-full p-3">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Detalles</h3>
+        <section class="content-blur-no-full">
+            {% label contact 'full_name' %}
+            {% label contact 'position' %}
+            {% label contact 'departament' %}
+            {% label contact 'company' %}
+            {% label contact 'location' %}
+            {% label contact 'email' %}
+            {% label contact 'mobile' %}
+            {% label contact 'phone' %}
+            {% label contact 'ext' %}
+            {% if perms.directory.change_directory and perms.directory.delete_directory %}
+                <div class="flex justify-around mt-2">
+                    <a href="{% url 'directory:directory-update' contact.slug %}" class="link">
+                        {% include 'layouts/icon.html' with name='update' %}
+                        Actualizar
+                    </a>
+                    <a href="{% url 'directory:directory-delete' contact.slug %}" class="link">
+                        {% include 'layouts/icon.html' with name='delete' %}
+                        Eliminar
+                    </a>
+                </div>
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}

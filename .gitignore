@@ -1,0 +1,9 @@
+.idea
+db.sqlite3
+package-lock.json
+major/media/documents
+major/media/gazette
+major/media/images
+major/media/videos
+node_modules
+venv

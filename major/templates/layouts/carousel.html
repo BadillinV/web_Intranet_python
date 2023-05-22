@@ -1,0 +1,21 @@
+<div class="backdrop-blur-lg rounded mb-2">
+    <h3 class="text-center bg-white/30 text-lime-400 tracking-in-expand">{% if type == 'img' %}Galería
+        de{% elif type == 'video' %}Videos de{% endif %} {{ section.area.name }}</h3>
+    <div class="flex justify-center p-3" x-data="carousel({{ index }})">
+        <section class="carousel" @mouseenter="stop()" @mouseleave="resume()">
+            <div class="carousel-container" x-ref="carouselContainer_{{ index }}">
+                {% if type == 'img' %}
+                    {% for element in elements %}
+                        <img src="{{ element.uri_img.url }}" alt="{{ element.name }}">
+                    {% endfor %}
+                {% elif type == 'video' %}
+                    {% for element in elements %}
+                        <video src="{{ element.uri_video.url }}" controls></video>
+                    {% endfor %}
+                {% endif %}
+            </div>
+            <button class="prev-btn" @click="prev()">&#10094;</button>
+            <button class="next-btn" @click="next()">&#10095;</button>
+        </section>
+    </div>
+</div>

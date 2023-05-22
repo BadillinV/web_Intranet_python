@@ -1,0 +1,10 @@
+{% extends 'master.html' %}
+
+{% block title %}Permiso Denegado{% endblock %}
+
+{% block main %}
+    <div class="container bg-stop bg-cover bg-center min-h-full">
+        <h2 class="text-red-600 text-center backdrop-blur">No tiene los permisos suficientes para acceder a esta página</h2>
+        <a href="{{ back }}" class="link">Volver</a>
+    </div>
+{% endblock %}

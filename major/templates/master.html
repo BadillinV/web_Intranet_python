@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <title>Intranet::{% block title %}{% endblock %}</title>
+    <script src="{% static 'js/b52746c0bd.js' %}" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    {% if messages %}
+        <link rel="stylesheet" href="{% static 'css/notyf.css' %}">
+    {% endif %}
+</head>
+<body x-data="captureBlocked" @keyup.prevent="blocked()" x-show="view">
+<div class="container first">
+    <header class="col-span-1">
+        {% include 'layouts/navBar.html' %}
+    </header>
+    {% block context %}
+        {{ block.super }}
+        <main class="col-span-5 bg-gray-50 rounded-2xl {% if overflow %}overflow-hidden{% else %}overflow-auto{% endif %} ">
+            {% block main %}{% endblock %}
+        </main>
+    {% endblock %}
+    {% if messages %}
+        {% include 'layouts/messages.html' %}
+    {% endif %}
+</div>
+<footer class="w-full bg-gradient-to-br from-blue-500 to-indigo-600 p-3 flex justify-around items-center mt-8">
+    <p class="text-white">SISTEMAS</p>
+    <p class="text-white">{% now "Y" %}</p>
+</footer>
+<script defer src="https://friconix.com/cdn/friconix.js"></script>
+<script defer src="{% static 'js/app.js' %}"></script>
+<script src="{% static 'js/dropdown.js' %}"></script>
+<script src="{% static 'js/capturedBlocked.js' %}"></script>
+{% if messages %}
+    <script src="{% static 'js/notyf.js' %}"></script>
+{% endif %}
+{% block sc %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,58 @@
+{% extends 'layouts/table.html' %}
+{% load static %}
+
+{% block title %}Galería{% endblock %}
+
+{% block before %}
+    <h3 class="tracking-in-contract-bck-bottom main-title text-right">Imágenes Registradas</h3>
+    <div class="backdrop-blur p-3 flex justify-around">
+        <a href="{% url 'management:gallery-view' %}" class="link">
+            {% include 'layouts/icon.html' with name='image' %}
+            Ver Imágenes
+        </a>
+        <a href="{% url 'management:gallery-filter' %}" class="link">
+            {% include 'layouts/icon.html' with name='search' %}
+            Buscar
+        </a>
+    </div>
+{% endblock %}
+
+{% block th %}
+    <th>Identificador de la imagen</th>
+    <th>Area</th>
+{% endblock %}
+
+{% block content %}
+    {% for image in images %}
+        <tr x-data="context_menu" @contextmenu.prevent="display()" x-cloak>
+            <td>{{ image.name }}</td>
+            <td>{{ image.area }}</td>
+            <td>
+                {% #context %}
+                <li>
+                    <a href="{% url 'management:gallery-detail' image.slug %}">
+                        {% include 'layouts/icon.html' with name='detail' %}
+                        Detalles
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'management:gallery-update' image.slug %}">
+                        {% include 'layouts/icon.html' with name='update' %}
+                        Actualizar
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'management:gallery-delete' image.slug %}">
+                        {% include 'layouts/icon.html' with name='delete' %}
+                        Eliminar
+                    </a>
+                </li>
+                {% /context %}
+            </td>
+        </tr>
+    {% endfor %}
+{% endblock %}
+
+{% block sc %}
+    <script src="{% static 'js/menuContext.js' %}"></script>
+{% endblock %}

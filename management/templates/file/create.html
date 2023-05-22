@@ -1,0 +1,10 @@
+{% extends 'master.html' %}
+
+{% block title %}Cargar Nuevo Archivo{% endblock %}
+
+{% block main %}
+    <div class="container bg-formulario bg-cover bg-no-repeat h-full">
+        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Cargar Archivo</h3>
+        {% include 'layouts/form-files.html' with instructions='Completa el formulario' btn='Cargar Archivo' btn_st='success' form_class='col-2' %}
+    </div>
+{% endblock %}

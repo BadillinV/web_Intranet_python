@@ -1,0 +1,27 @@
+{% extends 'master.html' %}
+{% load static %}
+
+{% block title %}Ingreso{% endblock %}
+
+{% block main %}
+    <div class="container bg-login-bg bg-cover bg-no-repeat bg-center">
+        <h3 class="text-blue-800 py-2 tracking-in-expand">Intranet</h3>
+        <div class="flex justify-center items-center h-screen">
+            <div class="flex flex-col">
+                <h5>Acceso</h5>
+                <div x-data="view_passwd">
+                    {% include 'layouts/form.html' with instructions='Ingrese sus Credenciales' btn='Ingresar' icon='fi-cnsuxl-key-solid' btn_st='primary' view=True form_class='col-1'%}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% block context %}
+        {% with True as overflow %}
+            {{ block.super }}
+        {% endwith %}
+    {% endblock %}
+{% endblock %}
+
+{% block sc %}
+    <script src="{% static 'js/viewPasswd.js' %}"></script>
+{% endblock %}

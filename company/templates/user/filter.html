@@ -1,0 +1,19 @@
+{% extends 'master.html' %}
+
+{% block title %}Buscar{% endblock %}
+
+{% block main %}
+    {% #search distribution="col-6" filter=filtro %}
+    {% for element in filtro.qs %}
+        <p>{{ element.username }}</p>
+        <p>{{ element.first_name }}</p>
+        <p>{{ element.last_name }}</p>
+        <p>{{ element.email }}</p>
+        <p>{{ element.company.name }}</p>
+        <a href="{% url 'company:user-detail' element.slug %}" class="link">
+            {% include 'layouts/icon.html' with name='detail' %}
+            Detalles
+        </a>
+    {% endfor %}
+    {% /search %}
+{% endblock %}

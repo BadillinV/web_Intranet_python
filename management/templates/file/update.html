@@ -1,0 +1,10 @@
+{% extends 'master.html' %}
+
+{% block title %}Editar::{{ file.name }}{% endblock %}
+
+{% block main %}
+    <div class="container bg-formulario bg-cover bg-no-repeat">
+        <h3 class="main-title text-right  tracking-in-contract-bck-bottom">Actualizar Archivo</h3>
+        {% include 'layouts/form-files.html' with instructions='Realice los cambios pertinentes' btn='Actualizar Archivo' btn_st='warning' form_class='col-2' %}
+    </div>
+{% endblock %}

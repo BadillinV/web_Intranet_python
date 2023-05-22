@@ -1,0 +1,57 @@
+{% extends 'master.html' %}
+{% load static %}
+
+{% block title %}{{ section.name }}{% endblock %}
+
+{% block main %}
+    <div class="container {% if not section.bg %}bg-default{% endif %} bg-cover bg-no-repeat min-h-full p-3"
+         {% if section.bg %}style="background-image: url('{{ section.area.bg.url }}')"{% endif %}>
+        {% if img %}
+            {% include 'layouts/carousel.html' with elements=img type='img' index=1 %}
+        {% endif %}
+        {% if videos %}
+            {% include 'layouts/carousel.html' with elements=videos type='video' index=2 %}
+        {% endif %}
+        <h2 class="group-title text-center tracking-in-expand backdrop-blur-3xl bg-white/10">{{ section.name }}</h2>
+        <ul class="grid grid-cols-5 gap-2 my-2">
+            {% for entry in entries %}
+                <li x-data="context_menu" @contextmenu.prevent="display(normal=true)" x-cloak class="target">
+                    {% if section.area in request.user.areas.all or request.user.is_superuser %}
+                        {% #context %}
+                        <li>
+                            <a href="{% url 'management:entry-detail' entry.slug %}">
+                                <i class="fa-solid fa-circle-info"></i>
+                                Detalles
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'management:entry-update' entry.slug %}">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                                Editar
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'management:entry-delete' entry.slug %}">
+                                <i class="fa-solid fa-trash"></i>
+                                Delete
+                            </a>
+                        </li>
+                        {% /context %}
+                    {% endif %}
+                <a href="{% url 'management:file-index' entry.slug %}">
+                    <h6>{{ entry.name }}</h6>
+                    <p>{{ entry.description }}</p>
+                </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}
+
+{% block sc %}
+    <script src="{% static 'js/menuContext.js' %}"></script>
+    {% if img or videos %}
+        <script src="{% static 'js/carousel.js' %}"></script>
+    {% endif %}
+{% endblock %}
+

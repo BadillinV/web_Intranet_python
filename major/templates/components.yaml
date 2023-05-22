@@ -1,0 +1,4 @@
+components:
+  context: "components/context.html"
+  dropmenu: "components/dropmenu.html"
+  search: "components/search.html"

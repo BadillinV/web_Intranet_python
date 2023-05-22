@@ -1,0 +1,1 @@
+(()=>{document.addEventListener("alpine:init",()=>{Alpine.data("captureBlocked",()=>({view:!0,blocked(){this.$event.keyCode===44&&(this.view=!1,navigator.clipboard.writeText("Est\xE1 prohibido la impresi\xF3n de pantalla").then(()=>{alert("Est\xE1 prohibido la impresi\xF3n de pantalla")}),setTimeout(()=>{this.view=!0},3e3))}}))});})();

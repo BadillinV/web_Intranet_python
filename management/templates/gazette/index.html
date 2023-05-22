@@ -1,0 +1,60 @@
+{% extends 'layouts/table.html' %}
+{% load static %}
+
+{% block title %}Gacetas{% endblock %}
+
+{% block before %}
+    <h3 class="main-title text-right tracking-in-contract-bck-bottom">Gacetas Registradas</h3>
+    <div class="backdrop-blur p-3 flex justify-around">
+        <a href="{% url 'management:gazette-view' %}" class="link">
+            {% include 'layouts/icon.html' with name='paper' %}
+            Ver Gaceta
+        </a>
+        <a href="{% url 'management:gazette-filter' %}" class="link">
+            {% include 'layouts/icon.html' with name='search' %}
+            Buscar
+        </a>
+    </div>
+{% endblock %}
+
+{% block th %}
+    <th>Nombre</th>
+    <th>Archivo</th>
+    <th>Empresa</th>
+{% endblock %}
+
+{% block content %}
+    {% for gazette in gazettes %}
+        <tr x-data="context_menu" @contextmenu.prevent="display()" x-cloak>
+            <td>{{ gazette.name }}</td>
+            <td>{{ gazette.uri_file }}</td>
+            <td>{{ gazette.company }}</td>
+            <td>
+                {% #context %}
+                <li>
+                    <a href="{% url 'management:gazette-detail' gazette.slug %}">
+                        {% include 'layouts/icon.html' with name='detail' %}
+                        Detalles
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'management:gazette-update' gazette.slug %}">
+                        {% include 'layouts/icon.html' with name='update' %}
+                        Actualizar
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'management:gazette-delete' gazette.slug %}">
+                        {% include 'layouts/icon.html' with name='delete' %}
+                        Eliminar
+                    </a>
+                </li>
+                {% /context %}
+            </td>
+        </tr>
+    {% endfor %}
+{% endblock %}
+
+{% block sc %}
+    <script src="{% static 'js/menuContext.js' %}"></script>
+{% endblock %}
