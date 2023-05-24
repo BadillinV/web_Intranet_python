@@ -21,7 +21,7 @@ class User(AbstractUser):
     slug = models.SlugField()
     areas = models.ManyToManyField(Area, blank=True, related_name='users', verbose_name='Administrar Areas')
     company = models.ForeignKey(Company, on_delete=models.CASCADE, null=True, blank=True, related_name='users',
-                                verbose_name='Em              presa')
+                                verbose_name='Empresa')
 
 
 auditlog.register(Company, exclude_fields=['id', 'slug', 'created_at'])
