@@ -80,7 +80,7 @@ class BulkLoad(MessageMixin, PermissionRequiredMixin, View):
         for i, row in data.iterrows():
             # noinspection PyBroadException
             try:
-                Directory.objects.create(full_name=row['name'], location=row['location'], company=['company'],
+                Directory.objects.create(full_name=row['name'], location=row['location'], company=row['company'],
                                          position=row['position'], email=row['email'], phone=row['telephone'],
                                          ext=row['extent'], mobile=row['mobile'], departament=row['departament'])
                 success += 1
