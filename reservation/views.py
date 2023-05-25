@@ -103,20 +103,17 @@ class ReservationList(PermissionRequiredMixin, ListView):
     paginate_by = 10
     template_name = 'reservation/index.html'
 
-    def get_context_data(self, *, object_list=None, **kwargs):
-        context = super().get_context_data(**kwargs)
+    def get_queryset(self):
         day = int(self.kwargs['day'])
         month = int(self.kwargs['month']) + 1
         year = int(self.kwargs['year'])
 
         if day == 0:
-            reservations = Reservation.objects.filter(date_init__month=month, date_init__year=year)
+            queryset = Reservation.objects.filter(date_init__month=month, date_init__year=year)
         else:
-            reservations = Reservation.objects.filter(date_init__date=datetime.today())
+            queryset = Reservation.objects.filter(date_init__date=datetime.today())
 
-        context['reservations'] = reservations
-
-        return context
+        return queryset
 
 
 class ReservationUpdate(MessageMixin, PermissionRequiredMixin, UpdateView):
