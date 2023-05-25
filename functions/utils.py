@@ -1,6 +1,7 @@
 import os
 import uuid
 from datetime import datetime
+from django.utils.text import slugify
 
 
 def generate_new_name(instance, filename):
@@ -13,4 +14,4 @@ def generate_new_name(instance, filename):
         default_range -= 1
         new_name = f'{instance.name}__{str(uuid.uuid4())[:default_range]}__{date}{extension}'
 
-    return new_name
+    return slugify(new_name)

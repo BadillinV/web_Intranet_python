@@ -1,6 +1,7 @@
 import uuid
 from django.db.models.signals import pre_save
 from django.dispatch import receiver
+from django.utils.text import slugify
 
 from .models import Company, User
 from functions.utils import generate_new_name
@@ -27,8 +28,8 @@ def generate_company_slug(sender, instance, **kwargs):
 def generate_user_slug(sender, instance, **kwargs):
     default_range = 40
     if not instance.slug:
-        instance.slug = f'{instance.username}_{str(uuid.uuid4())[:default_range]}'
+        instance.slug = f'{slugify(instance.username)}_{str(uuid.uuid4())[:default_range]}'
 
         while len(instance.slug) > 50:
             default_range -= 1
-            instance.slug = f'{instance.username}_{str(uuid.uuid4())[:default_range]}'
+            instance.slug = f'{slugify(instance.username)}_{str(uuid.uuid4())[:default_range]}'
