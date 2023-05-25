@@ -109,9 +109,10 @@ class ReservationList(PermissionRequiredMixin, ListView):
         year = int(self.kwargs['year'])
 
         if day == 0:
-            queryset = Reservation.objects.filter(date_init__month=month, date_init__year=year)
+            queryset = Reservation.objects.filter(date_init__month=month, date_init__year=year) \
+                .order_by('room__name', 'date_init')
         else:
-            queryset = Reservation.objects.filter(date_init__date=datetime.today())
+            queryset = Reservation.objects.filter(date_init__date=datetime.today()).order_by('room__name', 'date_init')
 
         return queryset
 
