@@ -42,6 +42,12 @@
                         <p class="font-light text-yellow-300 text-justify">{{ file.description }}</p>
                         {% if file.protected %}
                             <span class="font-light text-xs text-right p-1 w-full text-red-700 block">El archivo está protegido, no se podrá descargar</span>
+                        {% else %}
+                            <div class="w-full flex justify-end mb-1">
+                                <a href="{% url 'management:download_original' file.uri_file.path %}"
+                                   class="border border-green-700 rounded bg-green-500 text-white p-2 hover:bg-lime-500"><i
+                                        class="fa-solid fa-file-arrow-down mr-1"></i>Descargar</a>
+                            </div>
                         {% endif %}
                         <div id="viewer" x-data="documents"
                              x-init="init_view('{{ file.uri_file.url }}', '{{ file.protected }}')"
