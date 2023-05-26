@@ -2,7 +2,6 @@ import os
 
 from django.urls import reverse_lazy
 from django.shortcuts import render
-from django.conf import settings
 from django.http import FileResponse, HttpRequest, Http404
 from django.contrib.auth.decorators import permission_required
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
@@ -676,11 +675,8 @@ def section_filter(request: HttpRequest) -> render:
 
 @permission_required('management.view_file', raise_exception=True)
 def download_original(request: HttpRequest, file_path: str) -> FileResponse:
-    # Asegurarse de que la ruta es segura
-    full_path = os.path.join(settings.MEDIA_ROOT, file_path)
-    if not os.path.exists(full_path) or not os.path.isfile(full_path):
+    if not os.path.exists(file_path) or not os.path.isfile(file_path):
         raise Http404('El archivo no existe')
 
-
-    f = open(full_path, 'rb')
+    f = open(file_path, 'rb')
     return FileResponse(f)
