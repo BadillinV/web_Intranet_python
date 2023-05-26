@@ -47,5 +47,6 @@ urlpatterns: list[path] = [
     path('gazette/fileter', views.gazette_filter, name='gazette-filter'),
     path('video/filter', views.video_filter, name='video-filter'),
     path('gallery/filter', views.gallery_filter, name='gallery-filter'),
-    path('section/filter', views.section_filter, name='section-filter')
+    path('section/filter', views.section_filter, name='section-filter'),
+    path('file/download/<str:file_path>', views.download_original, name='download_original')
 ]
