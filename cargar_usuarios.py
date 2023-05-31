@@ -3,7 +3,7 @@ import pandas as pd
 
 from company.models import User, Company
 
-path_file = 'C:\\Users\\soporte06\\Desktop\\Proyectos Web Django\\intranet\\Usuarios.xlsx'
+path_file = '/home/server_web/www/Intranet/Usuarios.xlsx'
 
 df = pd.read_excel(path_file)
 
