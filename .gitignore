@@ -10,3 +10,4 @@ venv
 .venv
 *.xlsx
 __pycache__
+.devdbrc
