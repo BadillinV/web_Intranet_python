@@ -7,3 +7,6 @@ major/media/images
 major/media/videos
 node_modules
 venv
+.venv
+*.xlsx
+__pycache__
