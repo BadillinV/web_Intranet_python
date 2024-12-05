@@ -20,7 +20,7 @@ html, body {
 }
 
 .first {
-    @apply grid grid-cols-6 gap-x-3 min-h-full;
+    @apply grid grid-cols-8 gap-x-3 min-h-full;
 }
 
 h1 {
@@ -229,7 +229,7 @@ ul.errorlist {
 
 /*Calendario*/
 
-.today {
+/* .today {
     @apply bg-sky-500 text-white;
 }
 
@@ -260,27 +260,27 @@ ul.errorlist {
 
 .button-calendar {
     @apply focus:outline-none  active:translate-y-1;
-}
+} */
 
 /*Tablas*/
 
-table {
+.my table {
     @apply table-auto w-full;
 }
 
-thead {
+.my thead {
     @apply text-center text-yellow-400 bg-white/20;
 }
 
-tbody {
+.my tbody {
     @apply text-white;
 }
 
-tr {
+.my tr {
     @apply odd:bg-sky-100/40 even:bg-indigo-100/40;
 }
 
-td {
+.my td {
     @apply text-center align-middle;
 }
 
@@ -500,3 +500,23 @@ ul .message {
     }
 }
 
+/* Título del evento */
+.event-tooltip-title {
+    margin: 0;
+    font-size: 12px;
+    font-weight: bold;
+    color: #007BFF; /* Azul Bootstrap */
+}
+
+/* Contenido del tooltip */
+.event-tooltip-content {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Dar formato a los textos destacados */
+.event-tooltip-content p strong {
+    color: #ffff;
+    font-weight: 600;
+}
