@@ -5,8 +5,10 @@ from django.http import HttpRequest, JsonResponse
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.auth.decorators import permission_required
+from django.db.models import Q
 
 from .models import Room, Reservation
+from company.models import User
 from .forms import RoomForm, ReservationForm
 from .filters import RoomFilter
 from major.mixin import MessageMixin
@@ -62,13 +64,27 @@ class RoomDelete(MessageMixin, PermissionRequiredMixin, DeleteView):
 
 
 def calendar(request: HttpRequest) -> render:
-    return render(request, 'reservation/test.html')
+    rooms = Room.objects.all()
+    users = User.objects.filter(Q(is_superuser=True) | Q(
+        groups__name='Reservar Sala')).distinct()
+    return render(request, 'reservation/calendar.html', {'rooms': rooms, 'users': users})
 
 
 def caledar_api(request: HttpRequest):
-    reservations = Reservation.objects.all()
-    reservation_list = [{'id': reserve.id, 'start': reserve.date_init, 'end': reserve.date_end,
-                         'description': reserve.reason, 'user': reserve.user.first_name ,'title': f'{reserve.room.name} - Reservada', 'color': reserve.room.color} for reserve in reservations]
+    user = request.user
+    roomFilter = request.GET.get('room')
+    userFilter = request.GET.get('user')
+    if roomFilter and roomFilter != '0' and userFilter and userFilter != '0':
+        reservations = Reservation.objects.filter(
+            room__id=roomFilter, user__slug=userFilter)
+    elif roomFilter and roomFilter != '0':
+        reservations = Reservation.objects.filter(room__id=roomFilter)
+    elif userFilter and userFilter != '0':
+        reservations = Reservation.objects.filter(user__slug=userFilter)
+    else:
+        reservations = Reservation.objects.all()
+    reservation_list = [{'id': reserve.id, 'slugReservation': reserve.slug, 'start': reserve.date_init, 'end': reserve.date_end,
+                         'description': reserve.reason, 'user': reserve.user.first_name, 'title': f'{reserve.room.name} - Reservada', 'color': reserve.room.color, 'is_change': True if user.id == reserve.user.id or user.is_superuser else False} for reserve in reservations]
     return JsonResponse(reservation_list, safe=False)
 
 
@@ -80,16 +96,6 @@ class ReservationCreate(MessageMixin, PermissionRequiredMixin, CreateView):
     success_url = reverse_lazy('reservation:calendar')
     success_message = '¡Se Reservo Correctamente!'
     error_message = '¡Error al reservar!, INTENTE NUEVAMENTE'
-
-    def get_initial(self):
-        year = self.kwargs.get('year')
-        month = self.kwargs.get('month')
-        day = self.kwargs.get('day')
-
-        date = datetime(year, month + 1, day,
-                        datetime.now().hour, datetime.now().minute)
-
-        return {'date_init': date.strftime('%Y-%m-%dT%H:%M'), 'date_end': date.strftime('%Y-%m-%dT%H:%M')}
 
     def form_valid(self, form):
         date_init = form.cleaned_data.get('date_init')

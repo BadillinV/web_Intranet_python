@@ -8,7 +8,7 @@ import tippy from "tippy.js";
 import "tippy.js/dist/tippy.css";
 import "tippy.js/themes/translucent.css";
 
-export function initCalendar(apiUrl: string, calendarEl: HTMLElement) {
+export function initCalendar(apiUrl: string, calendarEl: HTMLElement): Calendar {
     const calendar = new Calendar(calendarEl, {
         themeSystem: "bootstrap5",
         plugins: [dayGridPlugin, timeGridPlugin, listPlugin, interactionPlugin],
@@ -25,7 +25,7 @@ export function initCalendar(apiUrl: string, calendarEl: HTMLElement) {
             try {
                 const response = await fetch(apiUrl);
                 if (!response.ok) throw new Error('Fallo al cargar los eventos');
-                const events: [Event] = await response.json();
+                const events = await response.json();
                 successCallback(events);
             } catch (error: any) {
                 console.error('Error fetching events:', error);
@@ -33,6 +33,7 @@ export function initCalendar(apiUrl: string, calendarEl: HTMLElement) {
             }
         },
         eventMouseEnter: function (info) {
+            info.el.style.cursor = "pointer";
             tippy(info.el, {
                 content: /*html*/ `
             <div class="event-tooltip">
@@ -42,6 +43,7 @@ export function initCalendar(apiUrl: string, calendarEl: HTMLElement) {
                     <p><strong>Fin:</strong> ${info.event.end?.toLocaleString()}</p>
                     <p><strong>Reservó:</strong> ${info.event.extendedProps.user}</p>
                     <p><strong>Motivo:</strong> ${info.event.extendedProps.description || "No especificado"}</p>
+                    ${info.event.extendedProps.is_change ? `<a href="/reserve/reservation/${info.event.extendedProps.slugReservation}/delete" class="text-danger">Eliminar</a>` : ""}
                 </div>
             </div>
         `,
@@ -56,6 +58,11 @@ export function initCalendar(apiUrl: string, calendarEl: HTMLElement) {
 
             });
         },
+        eventClick: info => {
+            if (info.event.extendedProps.is_change)
+                window.location.href = `/reserve/reservation/${info.event.extendedProps.slugReservation}/update`;
+        }
     });
     calendar.render();
+    return calendar;
 }

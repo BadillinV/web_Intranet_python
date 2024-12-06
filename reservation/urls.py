@@ -12,7 +12,7 @@ urlpatterns: list[path] = [
     path('room/<slug:slug>/delete', views.RoomDelete.as_view(), name='room-delete'),
     path('calendar/', views.calendar, name='calendar'),
     path('calendar/all', views.caledar_api),
-    path('reservation/<int:day>/<int:month>/<int:year>/create', views.ReservationCreate.as_view(),
+    path('reservation/create', views.ReservationCreate.as_view(),
          name='reservation-create'),
     path('reservation/<int:day>/<int:month>/<int:year>/reservations', views.ReservationList.as_view(),
          name='reservation-index'),
