@@ -520,3 +520,16 @@ ul .message {
     color: #ffff;
     font-weight: 600;
 }
+
+.fc-event-title {
+    white-space: normal !important;
+}
+
+.fc-eveent-main {
+    white-space: normal !important;
+}
+
+select.room option {
+    color: white;
+    width: auto;
+}

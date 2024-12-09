@@ -10,10 +10,10 @@
 <div class="flex justify-evenly backdrop-blur-3xl p-2">
     <a href="{% url 'reservation:reservation-create' %}" class="link">{% include 'layouts/icon.html' with name='calendar' %}Nueva Reserva</a>
     <label for="filterRoom">Salas:
-        <select name="filterRoom" id="filterRoom">
+        <select name="filterRoom" id="filterRoom" class="room">
             <option value="0">Todas</option>
             {% for room in rooms %}
-            <option value="{{room.id}}">{{room.name}}</option>
+            <option value="{{ room.id }}" style="background-color: {{ room.color }};">{{ room.name }}</option>
             {% endfor %}
         </select>
     </label>

@@ -71,18 +71,19 @@ def calendar(request: HttpRequest) -> render:
 
 
 def caledar_api(request: HttpRequest):
+    current_year = datetime.now().year
     user = request.user
     roomFilter = request.GET.get('room')
     userFilter = request.GET.get('user')
     if roomFilter and roomFilter != '0' and userFilter and userFilter != '0':
         reservations = Reservation.objects.filter(
-            room__id=roomFilter, user__slug=userFilter)
+            room__id=roomFilter, user__slug=userFilter, date_init__year__gte=current_year)
     elif roomFilter and roomFilter != '0':
-        reservations = Reservation.objects.filter(room__id=roomFilter)
+        reservations = Reservation.objects.filter(room__id=roomFilter, date_init__year__gte=current_year)
     elif userFilter and userFilter != '0':
-        reservations = Reservation.objects.filter(user__slug=userFilter)
+        reservations = Reservation.objects.filter(user__slug=userFilter,  date_init__year__gte=current_year)
     else:
-        reservations = Reservation.objects.all()
+        reservations = Reservation.objects.filter( date_init__year__gte=current_year).all()
     reservation_list = [{'id': reserve.id, 'slugReservation': reserve.slug, 'start': reserve.date_init, 'end': reserve.date_end,
                          'description': reserve.reason, 'user': reserve.user.first_name, 'title': f'{reserve.room.name} - Reservada', 'color': reserve.room.color, 'is_change': True if user.id == reserve.user.id or user.is_superuser else False} for reserve in reservations]
     return JsonResponse(reservation_list, safe=False)

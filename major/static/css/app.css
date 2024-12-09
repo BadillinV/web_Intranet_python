@@ -2206,6 +2206,19 @@ ul .message{
   font-weight: 600;
 }
 
+.fc-event-title {
+  white-space: normal !important;
+}
+
+.fc-eveent-main {
+  white-space: normal !important;
+}
+
+select.room option {
+  color: white;
+  width: auto;
+}
+
 .even\:bg-blue-900\/20:nth-child(even){
   background-color: rgb(30 58 138 / 0.2);
 }

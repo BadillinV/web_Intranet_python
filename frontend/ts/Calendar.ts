@@ -32,6 +32,7 @@ export function initCalendar(apiUrl: string, calendarEl: HTMLElement): Calendar 
                 failureCallback(error);
             }
         },
+        displayEventEnd: true,
         eventMouseEnter: function (info) {
             info.el.style.cursor = "pointer";
             tippy(info.el, {

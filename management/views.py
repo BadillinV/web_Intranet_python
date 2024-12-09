@@ -626,7 +626,7 @@ def galleryView(request: HttpRequest) -> render:
 def gazetteView(request: HttpRequest) -> render:
     if request.user.is_superuser:
         return render(request, 'gazette/index2.html',
-                      {'gazette': Gazette.objects.filter(company__name__contains='Hispanoamericana').get()})
+                      {'gazette': Gazette.objects.latest('created_at')})
 
     return render(request, 'gazette/index2.html')
 
