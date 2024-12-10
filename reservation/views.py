@@ -1,12 +1,14 @@
 from datetime import datetime
 from django.urls import reverse_lazy
 from django.shortcuts import render
-from django.http import HttpRequest
+from django.http import HttpRequest, JsonResponse
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.auth.decorators import permission_required
+from django.db.models import Q
 
 from .models import Room, Reservation
+from company.models import User
 from .forms import RoomForm, ReservationForm
 from .filters import RoomFilter
 from major.mixin import MessageMixin
@@ -62,7 +64,29 @@ class RoomDelete(MessageMixin, PermissionRequiredMixin, DeleteView):
 
 
 def calendar(request: HttpRequest) -> render:
-    return render(request, 'reservation/calendar.html')
+    rooms = Room.objects.all()
+    users = User.objects.filter(Q(is_superuser=True) | Q(
+        groups__name='Reservar Sala')).distinct()
+    return render(request, 'reservation/calendar.html', {'rooms': rooms, 'users': users})
+
+
+def caledar_api(request: HttpRequest):
+    current_year = datetime.now().year
+    user = request.user
+    roomFilter = request.GET.get('room')
+    userFilter = request.GET.get('user')
+    if roomFilter and roomFilter != '0' and userFilter and userFilter != '0':
+        reservations = Reservation.objects.filter(
+            room__id=roomFilter, user__slug=userFilter, date_init__year__gte=current_year)
+    elif roomFilter and roomFilter != '0':
+        reservations = Reservation.objects.filter(room__id=roomFilter, date_init__year__gte=current_year)
+    elif userFilter and userFilter != '0':
+        reservations = Reservation.objects.filter(user__slug=userFilter,  date_init__year__gte=current_year)
+    else:
+        reservations = Reservation.objects.filter( date_init__year__gte=current_year).all()
+    reservation_list = [{'id': reserve.id, 'slugReservation': reserve.slug, 'start': reserve.date_init, 'end': reserve.date_end,
+                         'description': reserve.reason, 'user': reserve.user.first_name, 'title': f'{reserve.room.name} - Reservada', 'color': reserve.room.color, 'is_change': True if user.id == reserve.user.id or user.is_superuser else False} for reserve in reservations]
+    return JsonResponse(reservation_list, safe=False)
 
 
 class ReservationCreate(MessageMixin, PermissionRequiredMixin, CreateView):
@@ -74,21 +98,13 @@ class ReservationCreate(MessageMixin, PermissionRequiredMixin, CreateView):
     success_message = '¡Se Reservo Correctamente!'
     error_message = '¡Error al reservar!, INTENTE NUEVAMENTE'
 
-    def get_initial(self):
-        year = self.kwargs.get('year')
-        month = self.kwargs.get('month')
-        day = self.kwargs.get('day')
-
-        date = datetime(year, month + 1, day, datetime.now().hour, datetime.now().minute)
-
-        return {'date_init': date.strftime('%Y-%m-%dT%H:%M'), 'date_end': date.strftime('%Y-%m-%dT%H:%M')}
-
     def form_valid(self, form):
         date_init = form.cleaned_data.get('date_init')
         date_end = form.cleaned_data.get('date_end')
 
         if date_init >= date_end:
-            form.add_error('date_init', 'La fecha de inicio debe ser anterior a la fecha de finalización.')
+            form.add_error(
+                'date_init', 'La fecha de inicio debe ser anterior a la fecha de finalización.')
             return super().form_invalid(form)
 
         form.instance.user = self.request.user
@@ -112,7 +128,8 @@ class ReservationList(PermissionRequiredMixin, ListView):
             queryset = Reservation.objects.filter(date_init__month=month, date_init__year=year) \
                 .order_by('room__name', 'date_init')
         else:
-            queryset = Reservation.objects.filter(date_init__date=datetime.today()).order_by('room__name', 'date_init')
+            queryset = Reservation.objects.filter(
+                date_init__date=datetime.today()).order_by('room__name', 'date_init')
 
         return queryset
 
@@ -138,7 +155,8 @@ class ReservationUpdate(MessageMixin, PermissionRequiredMixin, UpdateView):
         date_end = form.cleaned_data.get('date_end')
 
         if date_init >= date_end:
-            form.add_error('date_init', 'La fecha de inicio debe ser anterior a la fecha de finalización.')
+            form.add_error(
+                'date_init', 'La fecha de inicio debe ser anterior a la fecha de finalización.')
             return super().form_invalid(form)
 
         form.instance.user = self.get_object().user

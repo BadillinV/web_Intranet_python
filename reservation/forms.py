@@ -27,7 +27,8 @@ class ReservationForm(forms.ModelForm):
         date_end = cleaned_data.get('date_end')
         room = cleaned_data.get('room')
 
-        existing_reservation = Reservation.objects.filter(room=room, date_init__lt=date_end, date_end__gt=date_init)
+        existing_reservation = Reservation.objects.filter(
+            room=room, date_init__lt=date_end, date_end__gt=date_init).exclude(id=self.instance.id)
 
         if existing_reservation.exists():
             raise forms.ValidationError(

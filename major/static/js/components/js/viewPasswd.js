@@ -1,0 +1,1 @@
+"use strict";(()=>{document.addEventListener("alpine:init",()=>{Alpine.data("view_passwd",()=>({view:!1,ty:"password",init(){this.changeType()},changeType(){this.view?this.ty="text":this.ty="password",this.view=!this.view}}))});})();
