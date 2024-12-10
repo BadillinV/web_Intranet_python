@@ -20,7 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.1/howto/deployment/checklist/
 
-BASE_URL = 'http://127.0.0.1:8000/'
+BASE_URL = 'http://www.intranet.fh.192.168.1.22.nip.io/'
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = '2_$v*_c)5#wbgley&g8-l83+s2$(58yudgnuuacnx7dq*#h(f)'
@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'slippers',
     'django_filters',
+    'corsheaders',
     'major',
     'company',
     'management',
@@ -51,6 +52,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -60,8 +62,10 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'middleware.middleware.Error403Middleware',
     'middleware.middleware.Error404Middleware',
-    'auditlog.middleware.AuditlogMiddleware'
+    'auditlog.middleware.AuditlogMiddleware',
 ]
+
+CORS_ALLOW_ALL_ORIGINS = True
 
 ROOT_URLCONF = 'intranet.urls'
 
