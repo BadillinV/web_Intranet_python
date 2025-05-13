@@ -5,7 +5,7 @@
          {% if request.resolver_match.url_name == 'directory-index' %}x-data="search"{% endif %}>
         {% block before %}
         {% endblock %}
-        <div class=" backdrop-blur-3xl rounded-lg p-5 h-[38.75rem] overflow-auto">
+        <div class=" backdrop-blur-3xl rounded-lg p-5 h-[38.75rem] w-full overflow-x-auto">
             <table>
                 <thead>
                 <tr>
@@ -19,7 +19,7 @@
                 {% endblock %}
                 </tbody>
             </table>
-                {% include 'layouts/paginator.html' %}
+            {% include 'layouts/paginator.html' %}
         </div>
         {% block after %}
         {% endblock %}

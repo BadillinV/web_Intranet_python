@@ -1,535 +1,489 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@100;300;400;700&family=Dancing+Script:wght@400;700&family=IBM+Plex+Sans:wght@100;300;400;700&family=Nunito+Sans:wght@200;300;400;700&display=swap');
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@import "tailwindcss";
+
+@config "../../tailwind.config.js";
 
 html {
-    @apply box-border bg-cyan-50/30;
+    @apply box-border bg-gray-50;
+    /* fondo neutral, profesional */
+}
+
+body {
+    @apply font-ibm text-gray-800 leading-relaxed antialiased;
 }
 
 *, *:before, *:after {
     box-sizing: inherit;
 }
 
-body {
-    @apply font-barlow font-normal my-4;
-}
-
 html, body {
     @apply h-full;
 }
 
+/* Layout base */
 .first {
-    @apply grid grid-cols-8 gap-x-3 min-h-full;
+    @apply grid grid-cols-8 gap-x-4 min-h-full;
 }
 
 h1 {
-    @apply font-ibm font-bold text-6xl;
+    @apply font-ibm text-gray-800 font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-tight mb-4;
 }
 
 h2 {
-    @apply font-ibm font-bold text-5xl;
+    @apply font-ibm text-gray-800 font-semibold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-snug mb-3;
 }
 
 h3 {
-    @apply font-ibm font-bold text-4xl;
+    @apply font-ibm text-gray-800 font-medium text-2xl sm:text-3xl tracking-tight leading-snug mb-2.5;
 }
 
 h4 {
-    @apply font-ibm font-bold text-3xl;
+    @apply font-ibm text-gray-800 font-medium text-xl sm:text-2xl tracking-normal mb-2;
 }
 
 h5 {
-    @apply font-ibm font-bold text-2xl;
+    @apply font-ibm text-gray-800 font-normal text-lg sm:text-xl tracking-normal mb-1.5;
 }
 
 h6 {
-    @apply font-ibm font-bold text-xl;
+    @apply font-ibm text-gray-700 font-light text-base tracking-wide mb-1;
 }
 
-main, nav {
-    @apply min-h-[98%] max-h-[98%] shadow-xl shadow-slate-300;
-}
 
+main {
+    @apply flex-1 p-4 bg-white border border-gray-200 rounded-md shadow-sm overflow-auto;
+}
 
 /*Estilos de la barra de menú*/
 
+/* === NAV STYLES: Empresarial & Minimalista con Tailwind CSS v4.1 === */
+
 nav {
-    @apply flex flex-col py-3 text-xs font-light bg-gray-100 rounded-md overflow-y-auto;
+  @apply flex flex-col flex-grow h-full py-4 px-2 text-sm font-normal bg-white border border-gray-200 rounded-md shadow-sm overflow-y-auto;
 }
 
 nav aside {
-    @apply w-full border bg-blue-50 p-2;
+    @apply w-full p-2 text-gray-700 font-semibold;
 }
 
 nav ul {
-    @apply w-full py-1 bg-indigo-100;
-}
-
-nav li {
-    @apply flex justify-end p-0.5;
-}
-
-nav div {
-    @apply w-full flex justify-center items-center text-indigo-600 hover:cursor-pointer;
-}
-
-nav div i {
-    @apply mr-2;
-}
-
-nav a {
-    @apply text-blue-700 hover:font-bold;
-}
-
-nav a i {
-    @apply mr-1;
-}
-
-a.active {
-    @apply font-bold underline;
-}
-
-/*Links*/
-
-.link {
-    @apply text-indigo-700 font-barlow hover:cursor-pointer hover:text-indigo-900;
-}
-
-/*Estilos del formulario*/
-
-form {
-    @apply min-w-[25.5rem] p-3 backdrop-blur-3xl rounded-lg;
-}
-
-form.del {
-    @apply flex flex-col items-center;
-}
-
-.col-1 {
-    @apply grid grid-cols-1 gap-1.5 justify-items-center content-center;
-}
-
-.col-2 {
-    @apply grid grid-cols-2 gap-1.5 justify-items-center content-center;
-}
-
-.col-3 {
-    @apply grid grid-cols-3 gap-1.5 justify-items-center content-center;
-}
-
-.col-4 {
-    @apply grid grid-cols-4 gap-1.5 justify-items-center content-center;
-}
-
-.col-5 {
-    @apply grid grid-cols-5 gap-1.5 justify-items-center content-center;
-}
-
-.col-6 {
-    @apply grid grid-cols-6 gap-1.5 justify-items-center content-center;
-}
-
-form > div {
-    @apply text-white flex flex-col justify-center items-center w-3/4;
-}
-
-form div label {
     @apply w-full;
 }
 
+nav li {
+    @apply flex justify-start items-center px-2 py-1 rounded-md hover:bg-gray-100 transition-colors duration-150;
+}
+
+nav div {
+    @apply flex items-center gap-2 text-gray-700;
+}
+
+nav div i {
+    @apply text-base;
+}
+
+nav p {
+    @apply hover:cursor-pointer;
+}
+
+nav a {
+    @apply text-gray-700 font-medium hover:text-blue-600 hover:font-semibold hover:drop-shadow-sm hover:cursor-pointer transition duration-150;
+}
+
+nav a i {
+    @apply mr-2;
+}
+
+a.active {
+    @apply font-semibold text-blue-700 drop-shadow;
+}
+
+/* Links */
+
+a,
+.link {
+  @apply text-blue-600 font-medium transition-colors duration-200 hover:text-blue-800 hover:drop-shadow-sm hover:cursor-pointer;
+}
+
+a.active {
+  @apply text-blue-700 font-semibold drop-shadow-sm;
+}
+
+/* === FORMULARIOS EMPRESARIALES CON TAILWIND CSS v4.1 === */
+
+form {
+  @apply w-full max-w-2xl p-6 bg-white border border-gray-200 rounded-lg shadow-sm space-y-4;
+}
+
+form.del {
+  @apply flex flex-col items-center;
+}
+
+.col-1 {
+  @apply grid grid-cols-1 gap-4;
+}
+
+.col-2 {
+  @apply grid grid-cols-2 gap-4;
+}
+
+.col-3 {
+  @apply grid grid-cols-3 gap-4;
+}
+
+.col-4 {
+  @apply grid grid-cols-4 gap-4;
+}
+
+.col-5 {
+  @apply grid grid-cols-5 gap-4;
+}
+
+.col-6 {
+  @apply grid grid-cols-6 gap-4;
+}
+
+form > div {
+  @apply flex flex-col w-full;
+}
+
+form div label {
+  @apply font-ibm text-sm font-medium text-gray-700 mb-1;
+}
+
 form > div > a {
-    @apply text-emerald-500 hover:text-emerald-700;
+  @apply text-blue-600 text-sm hover:text-blue-800 hover:underline;
 }
 
 legend {
-    @apply font-nunito font-medium text-xs  underline text-white col-span-full;
+  @apply text-sm text-gray-500 font-semibold tracking-wide uppercase col-span-full border-b pb-1 mb-2;
 }
 
 label {
-    @apply font-ibm font-light text-orange-500;
+  @apply font-ibm text-sm font-medium text-gray-700;
 }
 
-input {
-    @apply border-blue-900 bg-transparent border-2 rounded-tr-md rounded-b-md w-full p-1 text-sky-500 placeholder-cyan-600 focus:outline-blue-500 shadow-inner shadow-white/30;
+input,
+select,
+textarea {
+  @apply w-full p-2 rounded-md border border-gray-300 text-gray-800 bg-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:outline-none transition-shadow;
 }
 
 input[type='checkbox'] {
-    @apply shadow-none  accent-indigo-500;
+  @apply accent-blue-600 w-4 h-4 rounded;
 }
 
-select {
-    @apply rounded-md text-sky-500 p-0.5 bg-blue-800/30;
+select.room option {
+  @apply text-gray-900;
 }
 
 textarea {
-    @apply rounded-md text-sky-600 bg-white/10 max-w-3xl p-3;
+  @apply min-h-[8rem];
 }
 
 div:has(textarea) {
-    @apply col-span-full;
+  @apply col-span-full;
 }
 
-button {
-    @apply flex items-center border text-center font-semibold p-2 rounded-3xl hover:scale-105 max-w-fit;
+ul.errorlist,
+ul.errorlist.nonfield {
+  @apply w-full max-w-xl my-4 p-4 bg-red-50 border border-red-300 text-red-700 rounded-md list-disc list-inside space-y-2 text-sm font-medium list-none;
 }
 
-button i {
-    @apply mr-1 text-base;
+ul.errorlist li {
+  @apply leading-relaxed;
 }
 
-button.primary {
-    @apply border-white text-white bg-gradient-to-b from-blue-600 to-indigo-500 hover:ring-1 hover:ring-blue-700 hover:shadow-lg hover:shadow-indigo-800;
-}
+/* Menu Contextual */
 
-button.secondary {
-    @apply border-white text-white bg-gradient-to-b from-sky-600 to-violet-500 hover:ring-1 hover:ring-sky-700 hover:shadow-lg hover:shadow-sky-800;
-}
-
-button.success {
-    @apply border-white text-white bg-gradient-to-b from-green-600 to-lime-500 hover:ring-1 hover:ring-green-700 hover:shadow-lg hover:shadow-green-800;
-}
-
-button.warning {
-    @apply border-white text-white bg-gradient-to-b from-yellow-600 to-amber-500 hover:ring-1 hover:ring-yellow-700 hover:shadow-lg hover:shadow-yellow-800;
-}
-
-button.danger {
-    @apply border-white text-white bg-gradient-to-b from-red-600 to-red-500 hover:ring-1 hover:ring-red-700 hover:shadow-lg hover:shadow-orange-600;
-}
-
-button.calendar {
-    @apply border-white text-white bg-gradient-to-b from-orange-600 to-orange-500 hover:ring-1 hover:ring-orange-700 hover:shadow-lg hover:shadow-red-600;
-}
-
-ul.errorlist {
-    @apply w-[18.75rem] flex flex-col my-2 p-1 list-decimal font-nunito font-bold text-xs text-justify text-red-600;
-}
-
-.helptext {
-    @apply font-barlow font-medium text-xs text-cyan-500 p-4;
-}
-
-/*Estilos menú contextual*/
 .contextmenu {
-    @apply absolute backdrop-blur-sm bg-black/70 rounded-xl;
+  @apply absolute z-50 min-w-[12rem] bg-white border border-gray-200 rounded-lg shadow-lg ring-1 ring-gray-300;
 }
 
 .contextmenu ul {
-    @apply w-full p-3 font-bold text-sm text-center;
+  @apply w-full py-2 px-1 text-sm text-gray-800 font-normal;
 }
 
 .contextmenu li {
-    @apply flex items-center m-1 p-1 border-b border-dotted border-indigo-600 last:border-none hover:scale-105 text-blue-600 hover:text-yellow-300;
+  @apply flex items-center gap-2 px-3 py-2 hover:bg-gray-100 text-gray-700 rounded-md transition-colors duration-150 cursor-pointer;
+}
+
+.contextmenu li:hover {
+  @apply text-blue-600;
 }
 
 .contextmenu i {
-    @apply mr-1 text-xs;
+  @apply text-base;
 }
 
-/*Calendario*/
-
-/* .today {
-    @apply bg-sky-500 text-white;
+/* === TABLAS CON TAILWIND CSS v4.1 === */
+table {
+  @apply table-auto w-full border-collapse text-sm text-gray-800;
 }
 
-.table-calendar {
-    @apply border-collapse w-full h-[31.25rem];
+thead {
+  @apply bg-gray-100 text-gray-700 font-semibold uppercase tracking-wide text-center border-b border-gray-300;
 }
 
-.th-calendar,
-.td-calendar {
-    @apply text-center p-0.5 align-middle min-h-[1.8rem] ;
+thead th {
+  @apply px-4 py-2 text-center;
 }
 
-.table-calendar tbody tr {
-    @apply odd:bg-blue-300/50 even:bg-indigo-300/50;
+tbody {
+  @apply divide-y divide-gray-200;
 }
 
-.th-calendar {
-    @apply font-bold;
+tr {
+  @apply odd:bg-white even:bg-gray-50 transition-colors hover:bg-blue-50;
 }
 
-.a-calendar {
-    @apply p-4 rounded-[50%];
+td {
+  @apply px-4 py-2 text-center align-middle;
 }
 
-.calendar-select {
-    @apply hover:bg-red-700 hover:text-white hover:cursor-pointer;
-}
-
-.button-calendar {
-    @apply focus:outline-none  active:translate-y-1;
-} */
-
-/*Tablas*/
-
-.my table {
-    @apply table-auto w-full;
-}
-
-.my thead {
-    @apply text-center text-yellow-400 bg-white/20;
-}
-
-.my tbody {
-    @apply text-white;
-}
-
-.my tr {
-    @apply odd:bg-sky-100/40 even:bg-indigo-100/40;
-}
-
-.my td {
-    @apply text-center align-middle;
-}
-
-/* Paginados */
+/* Paginación */
 
 .pagination {
-    @apply flex justify-center mt-2 p-2 bg-black/20;
+  @apply flex justify-center items-center gap-2 mt-6 p-3 bg-white border border-gray-200 rounded-md shadow-sm;
 }
 
 .step-links {
-    @apply font-ibm font-bold text-amber-50 flex justify-around;
+  @apply flex flex-wrap gap-2 text-sm text-gray-700 font-medium;
 }
 
-.current-page {
-    @apply underline;
+.step-links a {
+  @apply px-3 py-1.5 rounded-md border border-gray-300 hover:bg-blue-50 hover:text-blue-700 transition-colors duration-150;
 }
 
-/*Utilidades*/
+.step-links a:hover {
+  @apply shadow-sm;
+}
 
+.step-links .current-page {
+  @apply px-3 py-1.5 rounded-md border border-blue-600 bg-blue-600 text-white font-semibold cursor-default;
+}
+
+/* === UTILIDADES OPTIMIZADAS === */
+
+/* Texto con fondo degradado */
 .text-bg {
-    @apply bg-clip-text text-transparent;
+  @apply text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600 font-semibold;
 }
 
+/* Contenedor con desenfoque de fondo */
 .content-blur {
-    @apply h-full backdrop-blur-3xl bg-white/30 p-3 rounded-md;
+  @apply w-full h-full backdrop-blur-xl bg-white/60 p-6 rounded-lg border border-gray-200 shadow-sm;
 }
 
 .content-blur-no-full {
-    @apply backdrop-blur-3xl bg-white/30 p-3 rounded-md;
+  @apply backdrop-blur-xl bg-white/60 p-6 rounded-lg border border-gray-200 shadow-sm;
 }
 
+/* Título principal con gradiente discreto */
 .main-title {
-    @apply bg-clip-text text-transparent text-right bg-gradient-to-tr from-emerald-400 to-teal-700 py-4 capitalize overline decoration-lime-600
-    decoration-double decoration-1 shadow-green-600;
-    text-shadow: 2px 2px 3px rgba(21, 173, 44, 0.3);
+  @apply text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-tr from-emerald-500 to-teal-600 tracking-tight mb-4;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
 }
 
+/* Subtítulo de sección */
 .group-title {
-    @apply text-transparent bg-clip-text bg-gradient-to-br from-sky-600 to-indigo-700 py-5 underline decoration-blue-700;
+  @apply text-2xl sm:text-3xl font-semibold text-transparent bg-clip-text bg-gradient-to-br from-blue-600 to-indigo-700 tracking-wide mb-2;
 }
 
-video {
-    @apply rounded;
-}
+/* === VISTA DE CONTENIDO .target (Empresarial y Clara) === */
 
-/*Vista Contenido*/
 .target {
-    @apply odd:bg-sky-700/40 even:bg-violet-700/40 backdrop-blur-md rounded text-yellow-100 p-3 animate-pulse hover:cursor-pointer hover:text-sky-500;
+  @apply bg-white border border-gray-200 rounded-lg p-5 shadow-sm hover:shadow-md transition-shadow duration-200 cursor-pointer space-y-3;
+}
+
+.target:hover {
+  @apply ring-1 ring-blue-500;
 }
 
 .target h6 {
-    @apply text-center underline decoration-dashed decoration-cyan-800;
+  @apply text-lg font-semibold text-gray-800 border-b border-dashed border-gray-300 pb-1;
 }
 
 .target p {
-    @apply font-dancing font-light text-justify;
+  @apply font-ibm text-sm text-gray-700 text-justify leading-relaxed;
 }
 
-/*Vistas detail*/
+/* === VISTA DE DETALLE: .detail === */
+
 .detail {
-    @apply border-b border-red-600 border-dashed my-2 p-1;
+  @apply w-full p-4 bg-white border border-gray-200 rounded-md shadow-sm mb-4;
 }
 
 .detail > label {
-    @apply italic text-lg underline;
+  @apply block text-sm font-semibold text-gray-700 mb-1 uppercase tracking-wide;
 }
-
 
 .detail > p {
-    @apply font-ibm text-white;
+  @apply text-base text-gray-800 font-normal leading-relaxed;
 }
-
-/*Listas Ordenadas*/
 
 ol {
-    @apply list-decimal text-white p-5;
+  @apply list-decimal list-outside pl-6 space-y-2 text-sm text-gray-800 leading-relaxed;
 }
 
-/*Carousel*/
-
+/* === CONTENEDOR PRINCIPAL DEL CARRUSEL === */
 .carousel {
-    @apply relative overflow-hidden w-[37.5rem];
+  @apply relative overflow-hidden w-full max-w-3xl rounded-lg shadow-md bg-white border border-gray-200;
 }
 
+/* CONTENEDOR DE DIAPOSITIVAS */
 .carousel-container {
-    @apply flex w-full h-full transition ease-in duration-500;
+  @apply flex w-full h-full transition-transform duration-500 ease-in-out;
 }
 
+/* IMÁGENES */
 .carousel img {
-    @apply w-full h-auto m-0;
+  @apply w-full h-auto object-cover m-0;
 }
 
-.prev-btn, .next-btn {
-    @apply absolute top-[50%] translate-y-[-50%] text-sm text-yellow-300 backdrop-blur-sm bg-black/20 cursor-pointer;
+/* BOTONES DE NAVEGACIÓN */
+.prev-btn,
+.next-btn {
+  @apply absolute top-1/2 -translate-y-1/2 text-white text-lg bg-gray-800/70 hover:bg-gray-900/80 hover:scale-105 p-2 rounded-full shadow transition duration-200 cursor-pointer z-10;
 }
 
 .prev-btn {
-    @apply left-1;
+  @apply left-3;
 }
 
 .next-btn {
-    @apply right-1;
+  @apply right-3;
 }
 
 /* Mensajes */
 
-ul .message {
-    @apply p-1 text-yellow-400 backdrop-blur-sm mt-1;
+.message {
+  @apply w-full max-w-2xl mx-auto p-4 text-sm text-gray-800 bg-blue-50 border border-blue-200 rounded-md shadow-sm flex items-start gap-2 leading-relaxed;
 }
 
-/*Animaciones*/
-
-.tracking-in-expand {
-    animation: tracking-in-expand 1.7s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;
+.message i {
+  @apply text-blue-500 text-base mt-0.5;
 }
 
-@keyframes tracking-in-expand {
-    0% {
-        letter-spacing: -0.5em;
-        opacity: 0;
-    }
-    40% {
-        opacity: 0.6;
-    }
-    100% {
-        opacity: 1;
-    }
+
+/* === UTILIDADES DE ANIMACIÓN OPTIMIZADAS === */
+.tracking-in {
+  animation: tracking-in 0.5s ease-out both;
 }
 
-.focus-in-expand-fwd {
-    animation: focus-in-expand-fwd 1.2s cubic-bezier(0.250, 0.460, 0.450, 0.940) backwards;
+.fade-in {
+  animation: fade-in 0.4s ease-out both;
 }
 
-@keyframes focus-in-expand-fwd {
-    0% {
-        letter-spacing: -0.5em;
-        transform: translateZ(-800px);
-        filter: blur(12px);
-        opacity: 0;
-    }
-    100% {
-        transform: translateZ(0);
-        filter: blur(0);
-        opacity: 1;
-    }
+.slide-in-bottom {
+  animation: slide-in-bottom 0.5s ease-out both;
 }
 
-.tracking-in-contract-bck-bottom {
-    -webkit-animation: tracking-in-contract-bck-bottom 2s cubic-bezier(0.215, 0.610, 0.355, 1.000) forwards;
-    animation: tracking-in-contract-bck-bottom 2s cubic-bezier(0.215, 0.610, 0.355, 1.000) forwards;
+.grow-in {
+  animation: grow-in 0.35s ease-out both;
 }
 
-@-webkit-keyframes tracking-in-contract-bck-bottom {
-    0% {
-        letter-spacing: 1em;
-        -webkit-transform: translateZ(400px) translateY(300px);
-        transform: translateZ(400px) translateY(300px);
-        opacity: 0;
-    }
-    40% {
-        opacity: 0.6;
-    }
-    100% {
-        -webkit-transform: translateZ(0) translateY(0);
-        transform: translateZ(0) translateY(0);
-        opacity: 1;
-    }
+@keyframes tracking-in {
+  0% {
+    letter-spacing: -0.1em;
+    opacity: 0;
+  }
+  100% {
+    letter-spacing: normal;
+    opacity: 1;
+  }
 }
 
-@keyframes tracking-in-contract-bck-bottom {
-    0% {
-        letter-spacing: 1em;
-        -webkit-transform: translateZ(400px) translateY(300px);
-        transform: translateZ(400px) translateY(300px);
-        opacity: 0;
-    }
-    40% {
-        opacity: 0.6;
-    }
-    100% {
-        -webkit-transform: translateZ(0) translateY(0);
-        transform: translateZ(0) translateY(0);
-        opacity: 1;
-    }
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
-.tracking-in-contract {
-    -webkit-animation: tracking-in-contract 1.5s cubic-bezier(0.600, -0.280, 0.735, 0.045) forwards;
-    animation: tracking-in-contract 1.5s cubic-bezier(0.600, -0.280, 0.735, 0.045) forwards;
+@keyframes slide-in-bottom {
+  0% {
+    transform: translateY(1rem);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
-@-webkit-keyframes tracking-in-contract {
-    0% {
-        letter-spacing: 1em;
-        opacity: 0;
-    }
-    40% {
-        opacity: 0.6;
-    }
-    100% {
-        letter-spacing: normal;
-        opacity: 1;
-    }
+@keyframes grow-in {
+  0% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
-@keyframes tracking-in-contract {
-    0% {
-        letter-spacing: 1em;
-        opacity: 0;
-    }
-    40% {
-        opacity: 0.6;
-    }
-    100% {
-        letter-spacing: normal;
-        opacity: 1;
-    }
-}
 
-/* Título del evento */
+/* === TOOLTIP DE EVENTO === */
+
 .event-tooltip-title {
-    margin: 0;
-    font-size: 12px;
-    font-weight: bold;
-    color: #007BFF; /* Azul Bootstrap */
+  @apply text-sm font-semibold text-blue-600 mb-1 tracking-tight;
 }
 
-/* Contenido del tooltip */
 .event-tooltip-content {
-    margin-top: 8px;
-    font-size: 14px;
-    line-height: 1.5;
+  @apply text-sm text-gray-700 leading-relaxed;
 }
 
-/* Dar formato a los textos destacados */
 .event-tooltip-content p strong {
-    color: #ffff;
-    font-weight: 600;
+  @apply text-blue-700 font-semibold;
+}
+
+/* === BOTÓN BASE === */
+button {
+  @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-md border transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 max-w-fit gap-2;
+}
+
+/* === VARIANTES === */
+button.primary {
+  @apply bg-blue-600 text-white border-transparent hover:bg-blue-700 focus:ring-blue-600;
+}
+
+button.secondary {
+  @apply bg-gray-600 text-white border-transparent hover:bg-gray-700 focus:ring-gray-600;
+}
+
+button.success {
+  @apply bg-green-600 text-white border-transparent hover:bg-green-700 focus:ring-green-600;
+}
+
+button.warning {
+  @apply bg-yellow-500 text-black border-transparent hover:bg-yellow-600 focus:ring-yellow-500;
+}
+
+button.danger {
+  @apply bg-red-600 text-white border-transparent hover:bg-red-700 focus:ring-red-600;
+}
+
+button.calendar {
+  @apply bg-orange-500 text-white border-transparent hover:bg-orange-600 focus:ring-orange-500;
+}
+
+/* === ÍCONOS DENTRO DEL BOTÓN === */
+button i {
+  @apply text-base;
 }
 
 .fc-event-title {
-    white-space: normal !important;
+white-space: normal !important;
 }
 
 .fc-eveent-main {
-    white-space: normal !important;
+white-space: normal !important;
 }
 
 select.room option {
-    color: white;
-    width: auto;
+color: white;
+width: auto;
 }

@@ -1,222 +1,226 @@
 {% load urls %}
 {% load cast %}
-<nav>
+
+<nav class="flex flex-col gap-4 py-4 px-2 text-sm text-gray-700 font-medium bg-white border border-gray-200 rounded-lg shadow-sm overflow-y-auto">
+
     {% if user.is_authenticated %}
-    <div class="p-3">
-        <a href="{% url 'major:index' %}">
-            {% if user.company.uri_logo %}
-            <img src="{{ user.company.uri_logo.url }}" alt="{{ user.company.name }}" class="w-auto">
-            {% else %}
-            Inicio
-            {% endif %}
-        </a>
-    </div>
 
-    {% if perms.company.view_company %}
-    {% #dropmenu title="Empresas" icon="fa-solid fa-building" %}
-    <li>
-        <a href="{% url 'company:company-index' %}" class="{% active_page 'company:company-index' %}"><i
-                class="fa-solid fa-caret-right"></i>Ver Empresas</a>
-    </li>
-    <li>
-        <a href="{% url 'company:company-create' %}" class="{% active_page 'company:company-create' %}"><i
-                class="fa-solid fa-caret-right"></i>Nueva
-            Empresa</a>
-    </li>
-    {% /dropmenu %}
-    {% endif %}
+        <!-- LOGO / INICIO -->
+        <div class="p-4 border-b border-gray-200 mb-2">
+            <a href="{% url 'major:index' %}"
+               class="flex items-center gap-2 text-blue-700 hover:text-blue-900 transition-colors">
+                {% if user.company.uri_logo %}
+                    <img src="{{ user.company.uri_logo.url }}" alt="{{ user.company.name }}"
+                         class="w-32 h-auto object-contain">
+                {% else %}
+                    <i class="fa-solid fa-house-user text-lg"></i> <span>Inicio</span>
+                {% endif %}
+            </a>
+        </div>
 
-    {% if perms.company.view_user %}
-    {% #dropmenu title='Usuarios' icon="fi-xnsuxl-team-solid" %}
-    <li>
-        <a href="{% url 'company:user-index' %}" class="{% active_page 'company:user-index' %}"><i
-                class="fa-solid fa-caret-right"></i>Usuarios</a>
-    </li>
-    <li>
-        <a href="{% url 'company:user-create' %}" class="{% active_page 'company:user-create' %}"><i
-                class="fa-solid fa-caret-right"></i>Nuevo usuario</a>
-    </li>
-    {% /dropmenu %}
-    {% endif %}
+        <!-- MENÚ PRINCIPAL -->
+        {% if perms.company.view_company %}
+            {% #dropmenu title="Empresas" icon="fa-solid fa-building" %}
+            <li>
+                <a href="{% url 'company:company-index' %}"
+                   class="{% active_page 'company:company-index' %} hover:text-blue-600 transition-colors">
+                    <i class="fa-solid fa-caret-right mr-1"></i>Ver Empresas
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'company:company-create' %}"
+                   class="{% active_page 'company:company-create' %} hover:text-blue-600 transition-colors">
+                    <i class="fa-solid fa-caret-right mr-1"></i>Nueva Empresa
+                </a>
+            </li>
+            {% /dropmenu %}
+        {% endif %}
 
-    {% if user.is_superuser %}
-    {% #dropmenu title='Audit Log' icon="fa-solid fa-nfc-magnifying-glass" %}
-    <li>
-        <a href="{% url 'audit:audit-index' %}" class="{% active_page 'audit:audit-index' %}"><i
-                class="fa-solid fa-caret-right"></i>Registros</a>
-    </li>
-    {% /dropmenu %}
-    {% endif %}
+        {% if perms.company.view_user %}
+            {% #dropmenu title="Usuarios" icon="fi-xnsuxl-team-solid" %}
+            <li>
+                <a href="{% url 'company:user-index' %}"
+                   class="{% active_page 'company:user-index' %} hover:text-blue-600 transition-colors">
+                    <i class="fa-solid fa-caret-right mr-1"></i>Usuarios
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'company:user-create' %}"
+                   class="{% active_page 'company:user-create' %} hover:text-blue-600 transition-colors">
+                    <i class="fa-solid fa-caret-right mr-1"></i>Nuevo usuario
+                </a>
+            </li>
+            {% /dropmenu %}
+        {% endif %}
 
-    {% if perms.management.view_area %}
-    {% #dropmenu title='Areas' icon='fa-solid fa-people-roof' %}
-    <li>
-        <a href="{% url 'management:area-create' %}" class="{% active_page 'management:area-create' %}"><i
-                class="fa-solid fa-caret-right"></i>Nueva Área</a>
-    </li>
-    <li>
-        <a href="{% url 'management:area-index' %}" class="{% active_page 'management:area-index' %}"><i
-                class="fa-solid fa-caret-right"></i>Areas</a>
-    </li>
-    {% /dropmenu %}
-    {% endif %}
+        {% if user.is_superuser %}
+            {% #dropmenu title="Audit Log" icon="fa-solid fa-nfc-magnifying-glass" %}
+            <li>
+                <a href="{% url 'audit:audit-index' %}"
+                   class="{% active_page 'audit:audit-index' %} hover:text-blue-600 transition-colors">
+                    <i class="fa-solid fa-caret-right mr-1"></i>Registros
+                </a>
+            </li>
+            {% /dropmenu %}
+        {% endif %}
 
-    {% #dropmenu title='Gaceta' icon='fa-solid fa-newspaper' %}
-    {% if perms.management.add_gazette %}
-    <li>
-        <a href="{% url 'management:gazette-create' %}" class="{% active_page 'management:gazette-create' %}">
-            <i class="fa-solid fa-caret-right"></i>
-            Cargar Gaceta
-        </a>
-    </li>
-    {% endif %}
-    <li>
-        <a href="{% url 'management:gazette-index' %}" class="{% active_page 'management:gazette-index' %}">
-            <i class="fa-solid fa-caret-right"></i>
-            Gacetas
-        </a>
-    </li>
-    {% /dropmenu %}
+        {% if perms.management.view_area %}
+            {% #dropmenu title="Áreas" icon="fa-solid fa-people-roof" %}
+            <li>
+                <a href="{% url 'management:area-create' %}"
+                   class="{% active_page 'management:area-create' %} hover:text-blue-600 transition-colors">
+                    <i class="fa-solid fa-caret-right mr-1"></i>Nueva Área
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'management:area-index' %}"
+                   class="{% active_page 'management:area-index' %} hover:text-blue-600 transition-colors">
+                    <i class="fa-solid fa-caret-right mr-1"></i>Áreas
+                </a>
+            </li>
+            {% /dropmenu %}
+        {% endif %}
 
-    {% #dropmenu title='Videos' icon='fa-duotone fa-film' %}
-    {% if perms.management.add_video %}
-    <li>
-        <a href="{% url 'management:video-create' %}" class="{% active_page 'management:video-create' %}">
-            <i class="fa-solid fa-caret-right"></i>
-            Nuevo Video
-        </a>
-    </li>
-    {% endif %}
-    <li>
-        <a href="{% url 'management:video-index' %}" class="{% active_page 'management:video-index' %}">
-            <i class="fa-solid fa-caret-right"></i>
-            Videos
-        </a>
-    </li>
-    {% /dropmenu %}
+        {% #dropmenu title="Gaceta" icon="fa-solid fa-newspaper" %}
+        {% if perms.management.add_gazette %}
+            <li>
+                <a href="{% url 'management:gazette-create' %}"
+                   class="{% active_page 'management:gazette-create' %} hover:text-blue-600 transition-colors">
+                    <i class="fa-solid fa-caret-right mr-1"></i>Cargar Gaceta
+                </a>
+            </li>
+        {% endif %}
+        <li>
+            <a href="{% url 'management:gazette-index' %}"
+               class="{% active_page 'management:gazette-index' %} hover:text-blue-600 transition-colors">
+                <i class="fa-solid fa-caret-right mr-1"></i>Gacetas
+            </a>
+        </li>
+        {% /dropmenu %}
 
-    {% #dropmenu title='Galería' icon='fa-regular fa-gallery-thumbnails' %}
-    {% if perms.management.add_gallery %}
-    <li>
-        <a href="{% url 'management:gallery-create' %}" class="{% active_page 'management:gallery-create' %}">
-            <i class="fa-solid fa-caret-right"></i>
-            Subir Imagen
-        </a>
-    </li>
-    {% endif %}
-    <li>
-        <a href="{% url 'management:gallery-index' %}" class="{% active_page 'management:gallery-index' %}">
-            <i class="fa-solid fa-caret-right"></i>
-            Imágenes
-        </a>
-    </li>
-    {% /dropmenu %}
+        {% #dropmenu title="Videos" icon="fa-duotone fa-film" %}
+        {% if perms.management.add_video %}
+            <li>
+                <a href="{% url 'management:video-create' %}"
+                   class="{% active_page 'management:video-create' %} hover:text-blue-600 transition-colors">
+                    <i class="fa-solid fa-caret-right mr-1"></i>Nuevo Video
+                </a>
+            </li>
+        {% endif %}
+        <li>
+            <a href="{% url 'management:video-index' %}"
+               class="{% active_page 'management:video-index' %} hover:text-blue-600 transition-colors">
+                <i class="fa-solid fa-caret-right mr-1"></i>Videos
+            </a>
+        </li>
+        {% /dropmenu %}
 
-    {% if perms.management.add_section and perms.management.add_entry and perms.management.add_file %}
-    {% #dropmenu title='Sección' icon='fa-solid fa-folder-tree' %}
-    <li>
-        <a href="{% url 'management:section-create' %}" class="{% active_page 'management:section-create' %}"><i
-                class="fa-solid fa-caret-right"></i>Nueva Sección</a>
-    </li>
-    <li>
-        <a href="{% url 'management:section-index' %}" class="{% active_page 'management:section-index' %}"><i
-                class="fa-solid fa-caret-right"></i>Secciones</a>
-    </li>
-    <li>
-        <a href="{% url 'management:entry-create' %}" class="{% active_page 'management:entry-create' %}">
-            <i class="fa-solid fa-caret-right"></i>
-            Nuevo Grupo
-        </a>
-    </li>
-    <li>
-        <a href="{% url 'management:file-create' %}" class="{% active_page 'management:file-create' %}">
-            <i class="fa-solid fa-caret-right"></i>
-            Carga de Archivo
-        </a>
-    </li>
-    {% /dropmenu %}
-    {% endif %}
+        {% #dropmenu title="Galería" icon="fa-regular fa-gallery-thumbnails" %}
+        {% if perms.management.add_gallery %}
+            <li>
+                <a href="{% url 'management:gallery-create' %}"
+                   class="{% active_page 'management:gallery-create' %} hover:text-blue-600 transition-colors">
+                    <i class="fa-solid fa-caret-right mr-1"></i>Subir Imagen
+                </a>
+            </li>
+        {% endif %}
+        <li>
+            <a href="{% url 'management:gallery-index' %}"
+               class="{% active_page 'management:gallery-index' %} hover:text-blue-600 transition-colors">
+                <i class="fa-solid fa-caret-right mr-1"></i>Imágenes
+            </a>
+        </li>
+        {% /dropmenu %}
 
-    {% #dropmenu title='Reserva de Salas' icon='fa-regular fa-arrows-to-dot' %}
-    {% if perms.reservation.add_room %}
-    <li>
-        <a href="{% url 'reservation:room-create' %}" class="{% active_page 'reservation:room-create' %}">
-            <i class="fa-solid fa-caret-right"></i>
-            Nueva Sala
-        </a>
-    </li>
-    {% endif %}
-    {% if perms.reservation.view_room %}
-    <li>
-        <a href="{% url 'reservation:room-index' %}" class="{% active_page 'reservation:room-index' %}">
-            <i class="fa-solid fa-caret-right"></i>
-            Salas
-        </a>
-    </li>
-    {% endif %}
-    <li>
-        <a href="{% url 'reservation:calendar' %}" class="{% active_page 'reservation:calendar' %}">
-            <i class="fa-solid fa-caret-right"></i>
-            Reservar Sala
-        </a>
-    </li>
-    {% /dropmenu %}
+        {% if perms.management.add_section and perms.management.add_entry and perms.management.add_file %}
+            {% #dropmenu title="Sección" icon="fa-solid fa-folder-tree" %}
+            <li><a href="{% url 'management:section-create' %}"
+                   class="{% active_page 'management:section-create' %} hover:text-blue-600 transition-colors"><i
+                    class="fa-solid fa-caret-right mr-1"></i>Nueva Sección</a></li>
+            <li><a href="{% url 'management:section-index' %}"
+                   class="{% active_page 'management:section-index' %} hover:text-blue-600 transition-colors"><i
+                    class="fa-solid fa-caret-right mr-1"></i>Secciones</a></li>
+            <li><a href="{% url 'management:entry-create' %}"
+                   class="{% active_page 'management:entry-create' %} hover:text-blue-600 transition-colors"><i
+                    class="fa-solid fa-caret-right mr-1"></i>Nuevo Grupo</a></li>
+            <li><a href="{% url 'management:file-create' %}"
+                   class="{% active_page 'management:file-create' %} hover:text-blue-600 transition-colors"><i
+                    class="fa-solid fa-caret-right mr-1"></i>Carga de Archivo</a></li>
+            {% /dropmenu %}
+        {% endif %}
 
-    {% #dropmenu title='Directorio' icon='fa-solid fa-address-book' %}
-    {% if perms.directory.add_directory %}
-    <li>
-        <a href="{% url 'directory:directory-create' %}" class="{% active_page 'directory:directory-create' %}">
-            <i class="fa-solid fa-caret-right"></i>
-            Agregar Nuevo Contacto
-        </a>
-    </li>
-    {% endif %}
-    {% if perms.directory.add_directory %}
-    <li>
-        <a href="{% url 'directory:directory-bulk' %}" class="{% active_page 'directory:directory-bulk' %}">
-            <i class="fa-solid fa-caret-right"></i>
-            Carga Masiva
-        </a>
-    </li>
-    {% endif %}
-    <li>
-        <a href="{% url 'directory:directory-index' %}" class="{% active_page 'directory:directory-index' %}">
-            <i class="fa-solid fa-caret-right"></i>
-            Listar Contactos
-        </a>
-    </li>
-    {% /dropmenu %}
+        {% #dropmenu title="Reserva de Salas" icon="fa-regular fa-arrows-to-dot" %}
+        {% if perms.reservation.add_room %}
+            <li><a href="{% url 'reservation:room-create' %}"
+                   class="{% active_page 'reservation:room-create' %} hover:text-blue-600 transition-colors"><i
+                    class="fa-solid fa-caret-right mr-1"></i>Nueva Sala</a></li>
+        {% endif %}
+        {% if perms.reservation.view_room %}
+            <li><a href="{% url 'reservation:room-index' %}"
+                   class="{% active_page 'reservation:room-index' %} hover:text-blue-600 transition-colors"><i
+                    class="fa-solid fa-caret-right mr-1"></i>Salas</a></li>
+        {% endif %}
+        <li><a href="{% url 'reservation:calendar' %}"
+               class="{% active_page 'reservation:calendar' %} hover:text-blue-600 transition-colors"><i
+                class="fa-solid fa-caret-right mr-1"></i>Reservar Sala</a></li>
+        {% /dropmenu %}
 
-    {% for area in areas_menu %}
-    {% assign_title area as title %}
-    {% #dropmenu title=title icon=area.icon tag=True %}
-    {% for section in area.sections.all %}
-    <li>
-        <a href="{% url 'management:entry-index' section.slug %}"
-            class="{% active_page_slug 'management:entry-index' section.slug %}">
-            <i class="fa-solid fa-caret-right"></i>
-            {{ section.name }}
-        </a>
-    </li>
-    {% endfor %}
-    {% /dropmenu %}
-    {% endfor %}
+        {% #dropmenu title="Directorio" icon="fa-solid fa-address-book" %}
+        {% if perms.directory.add_directory %}
+            <li><a href="{% url 'directory:directory-create' %}"
+                   class="{% active_page 'directory:directory-create' %} hover:text-blue-600 transition-colors"><i
+                    class="fa-solid fa-caret-right mr-1"></i>Agregar Nuevo Contacto</a></li>
+            <li><a href="{% url 'directory:directory-bulk' %}"
+                   class="{% active_page 'directory:directory-bulk' %} hover:text-blue-600 transition-colors"><i
+                    class="fa-solid fa-caret-right mr-1"></i>Carga Masiva</a></li>
+        {% endif %}
+        <li><a href="{% url 'directory:directory-index' %}"
+               class="{% active_page 'directory:directory-index' %} hover:text-blue-600 transition-colors"><i
+                class="fa-solid fa-caret-right mr-1"></i>Listar Contactos</a></li>
+        {% /dropmenu %}
 
-    <div class="py-2">
-        <form method="post" action="{% url 'company:logout' %}" class="min-w-min">
-            {% csrf_token %}
-            <button type="submit" class="text-red-700  w-full"><i class="fa-sharp fa-solid fa-right-to-bracket"></i>Cerrar
-                    Sesión</button>
-        </form>
-        <!-- <a href="{% url 'company:logout' %}" class="text-red-700"><iclass="fa-sharp fa-solid
-                fa-right-to-bracket"></i>Cerrar Sesión</a> -->
-    </div>
+        {% for area in areas_menu %}
+            {% assign_title area as title %}
+            {% #dropmenu title=title icon=area.icon tag=True %}
+            {% for section in area.sections.all %}
+                <li>
+                    <a href="{% url 'management:entry-index' section.slug %}"
+                       class="{% active_page_slug 'management:entry-index' section.slug %} hover:text-blue-600 transition-colors">
+                        <i class="fa-solid fa-caret-right mr-1"></i>{{ section.name }}
+                    </a>
+                </li>
+            {% endfor %}
+            {% /dropmenu %}
+        {% endfor %}
+
+        <!-- CERRAR SESIÓN -->
+        <div class="mt-6 px-3">
+            <form method="post" action="{% url 'company:logout' %}">
+                {% csrf_token %}
+                <button type="submit"
+                        class="relative inline-flex items-center justify-center px-8 py-2 text-sm font-medium text-red-600 rounded-full border-2 border-red-600 transition-all duration-300 group overflow-hidden">
+
+                    <!-- Línea animada (efecto del borde) -->
+                    <span
+                            class="absolute left-0 bottom-0 h-0.5 w-full bg-red-600 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out">
+      </span>
+
+                    <span class="relative z-10 tracking-wide">Cerrar Sesión</span>
+                </button>
+            </form>
+        </div>
+
     {% else %}
-    <div class="mb-2">
-        <a href="{% url 'major:index' %}">Inicio</a>
-    </div>
-    <div class="py-2">
-        <a href="{% url 'company:login' %}" class="text-green-600"><i class="fa-solid fa-door-open"></i>Acceder</a>
-    </div>
+
+        <!-- USUARIO NO AUTENTICADO -->
+        <div class="mb-2">
+            <a href="{% url 'major:index' %}" class="text-blue-600 hover:text-blue-800 transition">Inicio</a>
+        </div>
+        <div class="py-2">
+            <a href="{% url 'company:login' %}" class="text-green-600 font-medium hover:text-green-800 transition">
+                <i class="fa-solid fa-door-open mr-1"></i>Acceder
+            </a>
+        </div>
+
     {% endif %}
 </nav>

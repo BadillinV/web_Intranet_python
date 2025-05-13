@@ -1,17 +1,15 @@
+Ahora mejora los estilos este:
+
 {% extends 'layouts/table.html' %}
 {% load static %}
 {% load cast %}
 
 {% block title %}Usuarios Registrados{% endblock %}
 
-{% block before %}
-    <h3 class="main-title text-right tracking-in-contract-bck-bottom">Usuarios</h3>
-    <div class="content-blur-no-full my-2">
-        <a href="{% url 'company:user-filter' %}" class="link">
-            {% include 'layouts/icon.html' with name='search' %}
-            Buscar
-        </a>
-    </div>
+{% block before %}<h3 class="main-title text-right tracking-in-contract-bck-bottom">Usuarios</h3>
+    <div class="content-blur-no-full my-2"><a href="{% url 'company:user-filter' %}" class="link">
+        {% include 'layouts/icon.html' with name='search' %}
+        Buscar </a></div>
 {% endblock %}
 
 {% block th %}
@@ -24,7 +22,7 @@
 
 {% block content %}
     {% for user in users %}
-        <tr x-data="context_menu" @contextmenu.prevent="display()" x-cloak>
+        <tr x-data="context\_menu" @contextmenu.prevent="display()" x-cloak>
             <td>{{ user.first_name }}</td>
             <td>{{ user.last_name }}</td>
             <td>{{ user.username }}</td>
@@ -33,23 +31,21 @@
             <td>
                 {% #context %}
                 <li>
-                    {% include 'layouts/icon.html' with name='detail' %}
-                    <a href="{% url 'company:user-detail' user.slug %}">Detalles</a>
-                </li>
+                    {% include 'layouts/icon.html' with name='detail' %} <a
+                        href="{% url 'company:user-detail' user.slug %}">Detalles</a></li>
                 <li>
-                    {% include 'layouts/icon.html' with name='update' %}
-                    <a href="{% url 'company:user-update' user.slug %}">Actualizar</a>
-                </li>
+                    {% include 'layouts/icon.html' with name='update' %} <a
+                        href="{% url 'company:user-update' user.slug %}">Actualizar</a></li>
                 <li>
-                    {% include 'layouts/icon.html' with name='delete' %}
-                    <a href="{% url 'company:user-delete' user.slug %}">Eliminar</a>
-                </li>
-                {% /context %}
-            </td>
+                    {% include 'layouts/icon.html' with name='delete' %} <a
+                        href="{% url 'company:user-delete' user.slug %}">Eliminar</a></li>
+                {% /context %} </td>
         </tr>
     {% endfor %}
 {% endblock %}
 
 {% block sc %}
-<script src="{% static 'js/menuContext.js' %}"></script>
+
+    <script src="{% static 'js/menuContext.js' %}"></script>
+
 {% endblock %}

@@ -4,17 +4,24 @@
 {% block title %}Ingreso{% endblock %}
 
 {% block main %}
-    <div class="container bg-login-bg bg-cover bg-no-repeat bg-center">
-        <h3 class="text-blue-800 py-2 tracking-in-expand">Intranet</h3>
-        <div class="flex justify-center items-center h-screen">
-            <div class="flex flex-col">
-                <h5>Acceso</h5>
-                <div x-data="view_passwd">
-                    {% include 'layouts/form.html' with instructions='Ingrese sus Credenciales' btn='Ingresar' icon='fi-cnsuxl-key-solid' btn_st='primary' view=True form_class='col-1'%}
-                </div>
+    <div class="container min-h-screen bg-login-bg bg-cover bg-no-repeat bg-center px-4 py-6 flex flex-col items-center justify-center">
+
+        <!-- TÍTULO PRINCIPAL -->
+        <h3 class="text-3xl sm:text-4xl font-bold text-blue-800 mb-6 animate-[tracking-in-expand_0.6s_ease-out_both]">
+            Intranet
+        </h3>
+
+        <!-- FORMULARIO DE ACCESO -->
+        <div class="w-full max-w-md bg-white/70 backdrop-blur-md border border-gray-200 rounded-xl shadow-md p-6">
+            <h5 class="text-lg font-semibold text-gray-700 mb-4">Acceso</h5>
+
+            <div x-data="view_passwd">
+                {% include 'layouts/form.html' with instructions='Ingrese sus Credenciales' btn='Ingresar' icon='fi-cnsuxl-key-solid' btn_st='primary' view=True form_class='col-1' %}
             </div>
         </div>
+
     </div>
+
     {% block context %}
         {% with True as overflow %}
             {{ block.super }}

@@ -3,8 +3,17 @@
 {% block title %}Nuevo Usuario{% endblock %}
 
 {% block main %}
-    <div class="container bg-formulario rounded-lg">
-        <h3 class="main-title text-right tracking-in-contract-bck-bottom">Registrar Nuevo Usuario</h3>
-        {% include 'layouts/form.html' with instructions='Complete el siguiente formulario' btn='Crear Usuario' btn_st='success' form_class='col-2' view=False %}
+    <div class="w-full px-6 py-8 bg-formulario bg-cover bg-center rounded-xl shadow-inner backdrop-blur-xl flex flex-col gap-6">
+
+        <!-- TÍTULO -->
+        <h3 class="text-right text-3xl sm:text-4xl font-extrabold !text-sky-300 drop-shadow-[0_2px_2px_rgba(0,0,0,0.7)] tracking-tight">
+            Registrar Nuevo Usuario
+        </h3>
+
+        <!-- FORMULARIO -->
+        <div class="w-full overflow-x-auto">
+            {% include 'layouts/form.html' with instructions='Complete el siguiente formulario' btn='Crear Usuario' btn_st='success' form_class='col-2' view=False %}
+        </div>
+
     </div>
 {% endblock %}

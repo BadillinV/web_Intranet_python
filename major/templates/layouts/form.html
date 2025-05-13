@@ -1,9 +1,19 @@
-<form method="post" class="{{ form_class }}">
+<form method="post"
+      class="w-full bg-white/80 border border-gray-200 rounded-lg shadow-sm p-6 space-y-6">
+
     {% csrf_token %}
-    <legend>{{ instructions }}</legend>
+
+    <!-- INSTRUCCIONES -->
+    <legend class="text-sm font-semibold text-gray-600 tracking-wide uppercase border-b pb-1 mb-4">
+        {{ instructions }}
+    </legend>
+
+    <!-- CAMPOS DEL FORMULARIO -->
     {{ form.as_div }}
+
     {% if not view %}
-        <button class="{{ btn_st }} col-span-full">
+        <!-- BOTÓN ÚNICO -->
+        <button class="{{ btn_st }} col-span-full mt-4 px-5 py-2 rounded-md text-sm font-medium flex items-center justify-center gap-2 transition duration-200">
             {% if btn_st == 'success' or btn_st == 'warning' %}
                 {% include 'layouts/icon.html' with name='save' %}
             {% elif btn_st == 'delete' %}
@@ -13,9 +23,11 @@
             {% endif %}
             {{ btn }}
         </button>
+
     {% else %}
-        <div class="grid grid-cols-2 justify-items-center">
-            <button class="{{ btn_st }}">
+        <!-- BOTÓN + VISOR DE CONTRASEÑA -->
+        <div class="flex justify-between items-center gap-4 mt-4">
+            <button class="{{ btn_st }} px-5 py-2 rounded-md text-sm font-medium flex items-center gap-2 transition duration-200">
                 {% if btn_st == 'success' or btn_st == 'warning' %}
                     {% include 'layouts/icon.html' with name='save' %}
                 {% elif btn_st == 'delete' %}
@@ -25,10 +37,13 @@
                 {% endif %}
                 {{ btn }}
             </button>
-            <span @click="changeType()" class="text-white bg-blue-400 max-w-fit rounded-full p-2 hover:cursor-pointer">
-                <i x-show="view" class="fi-xnpuxl-eye-solid"></i>
-                <i x-show="!view" class="fi-xnsuxl-eye-solid"></i>
-            </span>
+
+            <span @click="changeType()"
+                  class="bg-blue-500 hover:bg-blue-600 text-white rounded-full p-2 shadow transition duration-200 cursor-pointer">
+        <i x-show="view" class="fi-xnpuxl-eye-solid"></i>
+        <i x-show="!view" class="fi-xnsuxl-eye-solid"></i>
+    </span>
         </div>
+
     {% endif %}
 </form>

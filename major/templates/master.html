@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es-MX" class="h-full">
 
 <head>
     <meta charset="UTF-8">
@@ -9,39 +9,56 @@
     {% block css %}{% endblock css %}
     <link rel="stylesheet" href="{% static 'css/app.css' %}">
     {% if messages %}
-    <link rel="stylesheet" href="{% static 'css/notyf.css' %}">
+        <link rel="stylesheet" href="{% static 'css/notyf.css' %}">
     {% endif %}
 </head>
 
-<body x-data="captureBlocked" @keyup.prevent="blocked()" x-show="view">
-    <div class="container first">
-        <header class="col-span-1">
-            {% include 'layouts/navBar.html' %}
-        </header>
-        {% block context %}
+<body x-data="captureBlocked" @keyup.prevent="blocked()" x-show="view"
+      class="h-full bg-gray-100 text-gray-800 antialiased">
+
+<!-- CONTENEDOR PRINCIPAL -->
+<div class="container grid grid-cols-8 gap-4 min-h-screen p-4">
+
+    <!-- NAVBAR -->
+    <header class="col-span-1 bg-white border border-gray-200 rounded-lg shadow-sm">
+        {% include 'layouts/navBar.html' %}
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    {% block context %}
         {{ block.super }}
-        <main
-            class="col-span-7 bg-gray-50 rounded-2xl {% if overflow %}overflow-hidden{% else %}overflow-auto{% endif %} ">
-            <div class="my">{% block main %}{% endblock %}</div>
+        <main class="col-span-7 flex flex-col bg-white rounded-2xl border border-gray-200 shadow-sm p-4 {% if overflow %}overflow-hidden{% else %}overflow-auto{% endif %}">
+
+            <!-- CONTENIDO QUE SE DEBE EXPANDIR -->
+            <div class="flex-1 flex flex-col justify-center space-y-4">
+                {% block main %}{% endblock %}
+            </div>
+
             {% block cal %}{% endblock cal %}
         </main>
-        {% endblock %}
-        {% if messages %}
-        {% include 'layouts/messages.html' %}
-        {% endif %}
-    </div>
-    <footer class="w-full bg-gradient-to-br from-blue-500 to-indigo-600 p-3 flex justify-around items-center mt-8">
-        <p class="text-white">SISTEMAS</p>
-        <p class="text-white">{% now "Y" %}</p>
-    </footer>
-    <script defer src="https://friconix.com/cdn/friconix.js"></script>
-    <script defer src="{% static 'js/app.js' %}"></script>
-    <script src="{% static 'js/dropdown.js' %}"></script>
-    <script src="{% static 'js/capturedBlocked.js' %}"></script>
+    {% endblock %}
+
+    <!-- MENSAJES -->
     {% if messages %}
-    <script src="{% static 'js/notyf.js' %}"></script>
+        {% include 'layouts/messages.html' %}
     {% endif %}
-    {% block sc %}{% endblock %}
+</div>
+
+<!-- FOOTER -->
+<footer class="w-full bg-gradient-to-br from-blue-600 to-indigo-700 text-white text-sm py-3 px-4 flex justify-between items-center shadow-inner">
+    <p class="tracking-wide font-semibold">SISTEMAS</p>
+    <p>{% now "Y" %}</p>
+</footer>
+
+<!-- SCRIPTS -->
+<script defer src="https://friconix.com/cdn/friconix.js"></script>
+<script defer src="{% static 'js/app.js' %}"></script>
+<script src="{% static 'js/dropdown.js' %}"></script>
+<script src="{% static 'js/capturedBlocked.js' %}"></script>
+{% if messages %}
+    <script src="{% static 'js/notyf.js' %}"></script>
+{% endif %}
+{% block sc %}{% endblock %}
 </body>
 
 </html>
