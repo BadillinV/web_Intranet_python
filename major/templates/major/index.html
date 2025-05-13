@@ -4,22 +4,33 @@
 {% block title %}Inicio{% endblock %}
 
 {% block main %}
-    <div class="h-full bg-main-bg bg-cover">
-        <div class="backdrop-blur bg-white/30 h-full">
-            <h1 class="py-2 text-center text-bg bg-gradient-to-t from-sky-500 to-blue-700 focus-in-expand-fwd">Intranet
-                Corporativa</h1>
+    <div class="flex-1 flex flex-col bg-main-bg bg-cover bg-center">
+        <div class="flex-1 w-full backdrop-blur-xl bg-white/60 rounded-xl shadow-inner p-6 flex flex-col items-center justify-center space-y-6">
+
+            <!-- TÍTULO PRINCIPAL -->
+            <h1 class="text-center text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-t from-sky-500 to-blue-700 animate-[focus-in-expand-fwd_1.2s_ease-in-out_both]">
+                Intranet Corporativa
+            </h1>
+
             {% if user.is_authenticated %}
-                <h6 class="text-center">Bienvenido: <strong
-                        class="underline decoration-blue-600 font-dancing text-2xl">{{ user.get_full_name }}</strong>
+                <!-- BIENVENIDA AUTENTICADO -->
+                <h6 class="text-center text-lg text-gray-700">
+                    Bienvenido:
+                    <strong class="text-blue-700 font-semibold text-2xl tracking-wide">
+                        {{ user.get_full_name }}
+                    </strong>
                 </h6>
             {% else %}
-                <h6 class="text-center text-blue-500">Bienvenido</h6>
-                <p class="text-3xl text-indigo-800 font-dancing font-bold ml-10 py-6">Por favor, ingresa tus
-                    credenciales para ver el
-                    contenido</p>
+                <!-- MENSAJE PARA INVITADO -->
+                <h6 class="text-center text-blue-500 text-lg font-medium">Bienvenido</h6>
+                <p class="text-center text-xl sm:text-2xl text-indigo-800 font-semibold leading-relaxed max-w-2xl">
+                    Por favor, ingresa tus credenciales para ver el contenido.
+                </p>
             {% endif %}
+
         </div>
     </div>
+
     {% block context %}
         {% with True as overflow %}
             {{ block.super }}

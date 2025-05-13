@@ -14,6 +14,7 @@
   "devDependencies": {
     "@alpinejs/persist": "^3.12.0",
     "@pdftron/webviewer": "^11.4.0",
+    "@tailwindcss/cli": "^4.1.6",
     "alpinejs": "^3.12.0",
     "esbuild": "^0.25.4",
     "esbuild-plugin-tsc": "^0.5.0",
