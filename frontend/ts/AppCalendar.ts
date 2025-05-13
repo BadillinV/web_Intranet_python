@@ -1,7 +1,7 @@
 import { Calendar } from "@fullcalendar/core";
 import { initCalendar } from "./Calendar";
 
-const url = "http://127.0.0.1:8000/reserve/calendar/all";
+const url = "http://www.intranet.fh.192.168.1.22.nip.io/reserve/calendar/all";
 
 document.addEventListener("DOMContentLoaded", () => {
     let calendar: Calendar;
